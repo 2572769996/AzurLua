@@ -1,0 +1,81 @@
+# AzurLua
+
+> [!WARNING]
+> **重要免责声明 / IMPORTANT DISCLAIMER**
+>
+> **本项目仅用于学习、研究与技术交流，为非官方项目。使用风险由使用者自行承担。**
+>
+> 风险包括但不限于：**账号警告、限制或封禁，游戏崩溃、卡顿或无法启动，进度、配置或文件损坏与丢失，模组冲突、版本不兼容，以及由此产生的其他损失。**
+>
+> 作者及维护者不保证项目的安全性、稳定性、兼容性或持续可用性；在适用法律允许的最大范围内，**不对上述后果及相关损失承担责任**。使用前请自行了解并遵守适用法律、游戏用户协议及平台规则，备份重要数据。
+>
+> **Educational and research purposes only. Unofficial project; use at your own risk. No warranty or liability to the fullest extent permitted by applicable law.** See [完整免责声明 / Full disclaimer](DISCLAIMER.md).
+
+**Offline Lua mod loader and EXE manager for Azur Promilia.**
+
+Author: **horizon8964** · Version **0.2.13** · Windows x64 · [MIT](LICENSE)
+
+The **AzurLua repository and installer contain no mods**. Mod sources and ZIP releases belong in each mod’s separate repository. Install optional mods separately as ZIP files. The manager remains a standalone Windows EXE and supports enabling, disabling, importing, configuring and safely reloading Lua modules.
+
+## 安装 / Install
+
+1. Exit the game and run `AzurLua-0.2.13-Setup.exe`.
+2. Select the actual game client EXE. The picker defaults to **AzurPromilia.exe**; other names are accepted. `GameAssembly.dll` must be beside the selected EXE.
+3. Open **AzurLua Mod Manager**. A fresh installation has an empty mod list.
+4. Download the desired standalone mod ZIP, click **导入 Lua 模组**, then enable it. Imported mods start disabled.
+5. Start the game normally through its official launcher and enter the open world. **打开启动器** opens only the configured launcher.
+
+退出游戏，双击安装包并选择游戏客户端 EXE 即可安装。安装器不内置 mod；在管理器中导入单独下载的 mod ZIP，再勾选启用。升级会保留已有模组、配置和开关，不会清空现有模组目录。
+
+The ZIP distribution is also available: extract `AzurLua-0.2.13-win-x64.zip` and run `Install.cmd`. Installation requires no downloads or development tools.
+
+## Downloads
+
+| Asset | Contents |
+| --- | --- |
+| `AzurLua-0.2.13-Setup.exe` | Single-file installer: EXE manager, runtime and uninstaller; no mods |
+| `AzurLua-0.2.13-win-x64.zip` | The same loader installation files in ZIP form |
+| `AzurLua-0.2.13-source.zip` | Buildable loader/manager source and usage documentation; no mod source |
+| Each mod’s own repository | Optional mod source and independent ZIP releases |
+| `SHA256SUMS.txt` | SHA-256 checksums for release assets |
+
+See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.13.md).
+
+## Uninstall
+
+Exit the game, then use **卸载 AzurLua** in the manager or run the installed `Uninstall.exe`. Uninstallation checks recorded paths and SHA-256 values before removing individual files. Original backups are verified before restoration. Changed files, unknown files, other mods, personal data and backups are preserved. Locked files remain available for a later retry; results are written to `uninstall-report.json`.
+
+卸载按文件清单和哈希处理，不整目录删除。修改过的文件、其他 mod 和个人配置会保留；校验失败或文件占用时可关闭相关程序后重试。
+
+## Compatibility
+
+Windows x64, Windows PowerShell 5.1 and .NET Framework 4.x are required. The runtime and optional mods have been tested on the Chinese client. The installer accepts regional EXE names and paths, but international client runtime compatibility has not been independently verified. This build's XInput forwarders target the Windows directory recorded in `release.json`.
+
+## Build from source
+
+Install Visual Studio C++ x64 build tools with a Windows SDK and Python 3. Everything else is included in the source tree; the build does not download dependencies.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\proxy\tests\run.ps1
+powershell -ExecutionPolicy Bypass -File .\tools\package-release.ps1 -Version 0.2.13
+python .\tools\prepare-github.py --version 0.2.13
+```
+
+The first command builds the native runtime, XInput proxy, manager EXE and regression tests. Packaging uses an explicit loader-only file list; mod sources are kept in the separate individual mod repositories. `prepare-github.py` prepares a loader source archive and one separate source/release tree per mod. It does not upload anything. Existing release files are protected from accidental overwrite.
+
+| Directory | Purpose |
+| --- | --- |
+| `native/`, `runtime/` | Native host and isolated Lua lifecycle runtime |
+| `manager/` | WinForms EXE manager |
+| `proxy/` | XInput bootstrap source and tests |
+| `installer/` | Installer, SHA-256 ownership and uninstall support |
+| Separate Each mod’s own repository | Optional module source and independent ZIP releases |
+| `tests/` | Runtime, manager, module and installation regression tests |
+| `vendor/` | Lua and MinHook sources and license notices |
+
+See [module authoring](docs/MODULE-API.md) and [publishing](docs/PUBLISHING.md).
+
+## License
+
+Copyright (c) 2026 **horizon8964**. Original project code is licensed under [MIT](LICENSE). Third-party dependencies retain their own licenses: [Lua](vendor/lua/LICENSE), [MinHook](vendor/minhook/LICENSE.txt). No game executables, character models, textures or account data are distributed.

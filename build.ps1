@@ -1,0 +1,48 @@
+﻿$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath $PSScriptRoot
+$modVsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$modVsRoot = & $modVsWhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if (-not $modVsRoot) { throw 'Local Visual C++ x64 compiler is required.' }
+$env:AZLUA_VCVARS = Join-Path $modVsRoot 'VC\Auxiliary\Build\vcvars64.bat'
+New-Item -ItemType Directory -Path build,dist,dist\runtime,dist\mods -Force | Out-Null
+Push-Location -LiteralPath $PSScriptRoot
+try { & .\proxy\build.ps1 } finally { Pop-Location }
+& .\native-build.cmd
+if ($LASTEXITCODE -ne 0) { throw 'Native build failed.' }
+$modLuaFiles = @(Get-ChildItem -LiteralPath runtime -Recurse -File -Filter '*.lua' | ForEach-Object { $_.FullName })
+& .\build\luac.exe -p @modLuaFiles
+if ($LASTEXITCODE -ne 0) { throw 'Lua syntax check failed.' }
+$modCsc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$modReferences = @('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll')
+& $modCsc /nologo /utf8output /target:winexe /platform:x64 /optimize+ /out:dist\AzurLuaModManager.exe @modReferences manager\Core.cs manager\Program.cs
+if ($LASTEXITCODE -ne 0) { throw 'Manager build failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /out:build\CoreTests.exe @modReferences manager\Core.cs tests\CoreTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Manager tests build failed.' }
+& .\build\CoreTests.exe (Join-Path $PSScriptRoot ('build\manager-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Manager tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:RosterUiTests /out:build\RosterUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\RosterUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Roster UI tests build failed.' }
+& .\build\RosterUiTests.exe (Join-Path $PSScriptRoot ('build\roster-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Roster UI tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:BuildUiTests /out:build\BuildUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\BuildUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Build configuration UI tests build failed.' }
+& .\build\BuildUiTests.exe (Join-Path $PSScriptRoot ('build\loadout-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Build configuration UI tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:WardrobeUiTests /out:build\WardrobeUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\WardrobeUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Wardrobe UI tests build failed.' }
+& .\build\WardrobeUiTests.exe (Join-Path $PSScriptRoot ('build\wardrobe-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Wardrobe UI tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:UidUiTests /out:build\UidUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\UidUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'UID UI tests build failed.' }
+& .\build\UidUiTests.exe (Join-Path $PSScriptRoot ('build\uid-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'UID UI tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:FirstPersonUiTests /out:build\FirstPersonUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\FirstPersonUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'First-person UI tests build failed.' }
+& .\build\FirstPersonUiTests.exe (Join-Path $PSScriptRoot ('build\firstperson-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'First-person UI tests failed.' }
+python tests\runtime_tests.py
+if ($LASTEXITCODE -ne 0) { throw 'Lua runtime tests failed.' }
+Copy-Item -LiteralPath runtime\bootstrap.lua -Destination dist\runtime\bootstrap.lua -Force
+# Modules are published separately, never copied into the loader distribution.
+Copy-Item -LiteralPath README.md,LICENSE -Destination dist -Force
+Copy-Item -LiteralPath docs\VALIDATION.md -Destination dist\VALIDATION.md -Force
