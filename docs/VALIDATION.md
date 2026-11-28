@@ -1,6 +1,8 @@
 ﻿# Validation and limits
 
-Version 0.2.13 · horizon8964 · 2026-11-27
+Version 0.2.14 · horizon8964 · 2026-11-28
+
+Vehicle UI coverage includes catalog schema/local-resource validation, saved selection, atomic command rejection, native runtime receipts, and ready/creating/active/loading states. The separate vehicle mod was tested interactively for ground and flight models, movement, T dismount and restoration; this does not establish compatibility with every vehicle, region or game update. The native loader/runtime are unchanged.
 
 The Windows x64 native runtime has loaded through the XInput bootstrap and executed isolated Lua modules on the Unity main thread. Module dependency order, failure isolation, start/stop/reload receipts and shared status-file replacement have regression coverage.
 

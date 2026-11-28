@@ -40,6 +40,10 @@ if ($LASTEXITCODE -ne 0) { throw 'UID UI tests failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'First-person UI tests build failed.' }
 & .\build\FirstPersonUiTests.exe (Join-Path $PSScriptRoot ('build\firstperson-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
 if ($LASTEXITCODE -ne 0) { throw 'First-person UI tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:VehicleUiTests /out:build\VehicleUiTests.exe @modReferences manager\Core.cs manager\Program.cs tests\VehicleUiTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Vehicle UI tests build failed.' }
+& .\build\VehicleUiTests.exe (Join-Path $PSScriptRoot ('build\vehicle-ui-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Vehicle UI tests failed.' }
 python tests\runtime_tests.py
 if ($LASTEXITCODE -ne 0) { throw 'Lua runtime tests failed.' }
 Copy-Item -LiteralPath runtime\bootstrap.lua -Destination dist\runtime\bootstrap.lua -Force

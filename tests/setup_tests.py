@@ -5,7 +5,7 @@ root=project/'build'/('setup-tests-'+str(time.time_ns()));root.mkdir()
 temporary=root/'Temp';temporary.mkdir();test_env=dict(os.environ,TEMP=str(temporary),TMP=str(temporary))
 bundle=root/'single executable';bundle.mkdir()
 setup=bundle/'AzurLua-Setup.exe'
-shutil.copy2(pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else project/'release/GitHub-v0.2.13/AzurLua-0.2.13-Setup.exe',setup)
+shutil.copy2(pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else project/'release/GitHub-v0.2.14/AzurLua-0.2.14-Setup.exe',setup)
 assert [p.name for p in bundle.iterdir()]==[setup.name]
 source=root/'BusyClient.cs';source.write_text('class Client { static void Main() { System.Threading.Thread.Sleep(30000); } }')
 fixture=root/'BusyClient.exe'

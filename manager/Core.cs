@@ -27,6 +27,8 @@ namespace AzLua {
     public class HeroCatalog { public int schema;public HeroEntry[] heroes; }
     public class SkinEntry {public int id,hero_id;public string hero_name,name;public bool owned;public override string ToString(){return name+"  · "+(owned?"已拥有":"本地显示");}}
     public class SkinCatalog {public int schema;public SkinEntry[] skins;}
+    public class VehicleEntry {public int id;public string name,kind;public bool local_available,owned;public override string ToString(){return (name??id.ToString())+"  · "+kind+(local_available?"":"  · 资源未下载");}}
+    public class VehicleCatalog {public int schema;public VehicleEntry[] vehicles;}
     public class RosterSlot { public int slot,id;public string name;public override string ToString(){return "位置 "+(slot+1)+" · "+name;} }
     public class RosterCatalog { public int schema,current_slot;public RosterSlot[] slots; }
     public class BuildStep {public int value,level_cap;public string name;public override string ToString(){return name;}}
@@ -209,6 +211,12 @@ namespace AzLua {
             var options=ReadOptions(mod);options["mode"]=mode;if(mode=="custom")options["custom_uid"]=value;options["name_enabled"]=replaceName?"true":"false";if(replaceName)options["custom_name"]=displayName;SaveOptions(mod,options);
         }
         public SkinEntry[] ReadSkinCatalog(){string file=Path.Combine(Root,"state","wardrobe.local","catalog.json");if(!File.Exists(file))return new SkinEntry[0];var data=Json.Deserialize<SkinCatalog>(ReadShared(file));return data==null||data.skins==null?new SkinEntry[0]:data.skins;}
+        public VehicleEntry[] ReadVehicleCatalog(){string file=Path.Combine(Root,"state","vehicle.local","catalog.json");if(!File.Exists(file))return new VehicleEntry[0];var data=Json.Deserialize<VehicleCatalog>(ReadShared(file));return data==null||data.schema!=1||data.vehicles==null?new VehicleEntry[0]:data.vehicles.Where(x=>x!=null&&x.id>0).ToArray();}
+        public void VehicleCommand(Mod mod,string action,int vehicle){
+            if(action!="ride"&&action!="leave")throw new Exception("未知载具操作。");
+            if(action=="ride"&&!ReadVehicleCatalog().Any(x=>x.id==vehicle&&x.local_available))throw new Exception("请选择模型已在本地的载具。");
+            var options=ReadOptions(mod);if(action=="ride")options["vehicle_id"]=vehicle.ToString(System.Globalization.CultureInfo.InvariantCulture);options["action"]=action;options["revision"]=Guid.NewGuid().ToString("N");SaveOptions(mod,options);
+        }
         public void WardrobeCommand(Mod mod,string action,int hero,int skin){
             if(action!="apply"&&action!="restore")throw new Exception("未知装扮操作。");
             if(action=="apply"&&(hero<=0||skin<=0))throw new Exception("请选择角色及装扮。");
