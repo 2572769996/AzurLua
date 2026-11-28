@@ -1,9 +1,11 @@
 {
   "schema": 1,
   "date": "2026-11-28",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "result": "PASS",
   "tests": [
+    "actual manager button regression: reproduced the 0.2.15 trailing-backslash quote corruption; corrected child argv verified via real Windows process startup",
+    "Windows argument roundtrips: empty, spaces, trailing backslashes, embedded quotes, Unicode and shell metacharacters",
     "clean native/proxy/runtime/manager build and all existing manager UI and Lua lifecycle regressions",
     "native browser DOM: control inside launch pill, no accidental game launch, original menu/start handlers, drawer, switches, React class repair and duplicate prevention",
     "bridge: master load toggle, preserved individual choices, invalid commands and foreign-bootstrap rejection",
@@ -12,7 +14,12 @@
     "final ZIP installer integrity/rollback under Windows PowerShell 5.1",
     "hash uninstall: restoration, modified/locked preservation, retry, forged receipt rejection and self-removal",
     "exact final installer native integration/uninstall: restore ASAR before helper deletion, preserved settings/retries and safe abort for changed resources",
-    "actual installer UI: default AzurPromilia.exe picker, branding and cancellation"
+    "actual installer UI: default AzurPromilia.exe picker, branding and cancellation",
+    "first single-EXE install automatically detects adjacent versioned launcher and integrates without extra selection; complete uninstall restores original",
+    "busy launcher retained, pending state queued, actual manager automatically retries with trailing runtime separator after exit",
+    "unknown launcher resources preserved, original loader install/uninstall still usable",
+    "live local 0.2.15 to 0.2.16 upgrade: all mod/config bytes, module choices and graphics chain verified unchanged",
+    "user confirmed local 0.2.16 test normal"
   ],
   "skipped": [
     "historical 0.2.5 migration fixture unavailable"

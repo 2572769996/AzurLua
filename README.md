@@ -13,13 +13,13 @@
 
 **Offline Lua mod loader and EXE manager for Azur Promilia.**
 
-Author: **horizon8964** · Version **0.2.15** · Windows x64 · [MIT](LICENSE)
+Author: **horizon8964** · Version **0.2.16** · Windows x64 · [MIT](LICENSE)
 
 The **AzurLua repository and installer contain no mods**. Mod sources and ZIP releases belong in each mod’s separate repository. Install optional mods separately as ZIP files. The manager remains a standalone Windows EXE and supports enabling, disabling, importing, configuring and safely reloading Lua modules.
 
 ## 安装 / Install
 
-1. Exit the game and run `AzurLua-0.2.15-Setup.exe`.
+1. Exit the game and run `AzurLua-0.2.16-Setup.exe`.
 2. Select the actual game client EXE. The picker defaults to **AzurPromilia.exe**; other names are accepted. `GameAssembly.dll` must be beside the selected EXE.
 3. Open **AzurLua Mod Manager**. A fresh installation has an empty mod list.
 4. Download the desired standalone mod ZIP, click **导入 Lua 模组**, then enable it. Imported mods start disabled.
@@ -27,19 +27,19 @@ The **AzurLua repository and installer contain no mods**. Mod sources and ZIP re
 
 退出游戏，双击安装包并选择游戏客户端 EXE 即可安装。安装器不内置 mod；在管理器中导入单独下载的 mod ZIP，再勾选启用。升级会保留已有模组、配置和开关，不会清空现有模组目录。
 
-The ZIP distribution is also available: extract `AzurLua-0.2.15-win-x64.zip` and run `Install.cmd`. Installation requires no downloads or development tools.
+The ZIP distribution is also available: extract `AzurLua-0.2.16-win-x64.zip` and run `Install.cmd`. Installation requires no downloads or development tools.
 
 ## Downloads
 
 | Asset | Contents |
 | --- | --- |
-| `AzurLua-0.2.15-Setup.exe` | Single-file installer: EXE manager, runtime and uninstaller; no mods |
-| `AzurLua-0.2.15-win-x64.zip` | The same loader installation files in ZIP form |
-| `AzurLua-0.2.15-source.zip` | Buildable loader/manager source and usage documentation; no mod source |
+| `AzurLua-0.2.16-Setup.exe` | Single-file installer: EXE manager, runtime and uninstaller; no mods |
+| `AzurLua-0.2.16-win-x64.zip` | The same loader installation files in ZIP form |
+| `AzurLua-0.2.16-source.zip` | Buildable loader/manager source and usage documentation; no mod source |
 | Each mod’s own repository | Optional mod source and independent ZIP releases |
 | `SHA256SUMS.txt` | SHA-256 checksums for release assets |
 
-See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.15.md).
+See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.16.md).
 
 ## 模组下载与使用说明 / Mods
 
@@ -57,11 +57,11 @@ Download a mod ZIP below, import it with **导入 Lua 模组**, and enable it. E
 | 载具本地试用（T 下车） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Vehicles) | [最新 Release](https://github.com/horizon8964/AzurLua-Vehicles/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Vehicles/releases/download/v0.1.0/vehicle.local-0.1.0.zip) |
 | 搭建必定成功（鼠标操作） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Jenga) | [最新 Release](https://github.com/horizon8964/AzurLua-Jenga/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Jenga/releases/download/v0.1.0/puzzle.jenga-0.1.0.zip) |
 
-载具选择界面需要 AzurLua **0.2.15+**。载具、搭建和皮肤模组分别下载，本体安装包仍不内置任何 mod。
+载具选择界面需要 AzurLua **0.2.16+**。载具、搭建和皮肤模组分别下载，本体安装包仍不内置任何 mod。
 
 ## 原生启动器入口 / Native launcher integration
 
-Install the loader first. Completely exit the official launcher from its system tray, then click **接入启动器** in AzurLua Mod Manager and select its `launcher.exe`. Open the official launcher again: the mod cube is inside the right end of **启动游戏**, and **加载模组** is below. The original launch and menu actions remain available.
+First installation automatically detects the verified official launcher beside the selected game installation and integrates it. If it is running, the manager keeps a pending request and retries after it fully exits from the system tray. No launcher selection is needed for the supported layout. For custom paths, **接入启动器** remains available as a manual fallback. Open the official launcher again: the mod cube is inside the right end of **启动游戏**, and **加载模组** is below. The original launch and menu actions remain available.
 
 The checkbox controls loading on the **next game start**, preserving individual mod switches and configuration. The drawer supports search, per-mod switches, configuration, ZIP import and runtime status. No floating companion is required.
 
@@ -84,8 +84,8 @@ Install Visual Studio C++ x64 build tools with a Windows SDK and Python 3. Every
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 powershell -ExecutionPolicy Bypass -File .\proxy\tests\run.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\package-release.ps1 -Version 0.2.15
-python .\tools\prepare-github.py --version 0.2.15
+powershell -ExecutionPolicy Bypass -File .\tools\package-release.ps1 -Version 0.2.16
+python .\tools\prepare-github.py --version 0.2.16
 ```
 
 The first command builds the native runtime, XInput proxy, manager EXE and regression tests. Packaging uses an explicit loader-only file list; mod sources are kept in the separate individual mod repositories. `prepare-github.py` prepares a loader source archive and one separate source/release tree per mod. It does not upload anything. Existing release files are protected from accidental overwrite.

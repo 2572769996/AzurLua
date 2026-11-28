@@ -154,6 +154,13 @@ try {
             if(-not $p.WaitForExit(3000)){throw 'Close the AzurLua manager and its configuration window, then run Install.cmd again.'}
         }
     }
+    # Let bounded automatic integration finish before changing/removing its helpers.
+    foreach($p in @(Get-Process -Name AzurLuaLauncherSetup -ErrorAction SilentlyContinue)){
+        $helperPath=$null;try{$helperPath=$p.Path}catch{}
+        if(-not $helperPath -or (FullPath $helperPath) -ieq (Join-Path $InstallRoot 'AzurLuaLauncherSetup.exe')){
+            if(-not $p.WaitForExit(5000)){throw 'Close the native launcher integration dialog before updating or uninstalling.'}
+        }
+    }
     [IO.Directory]::CreateDirectory($InstallRoot) | Out-Null
     $modBackupRoot=Join-Path $InstallRoot ('backups\install-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8))
     [IO.Directory]::CreateDirectory($modBackupRoot) | Out-Null
@@ -178,6 +185,19 @@ try {
     $modBootstrap="[Loader]`r`nEnabled=$modLoadEnabled`r`nGame=$GameExe`r`nLibrary=$modRuntime`r`nLogDirectory=$InstallRoot\logs`r`nDelayMs=0`r`n"
     WriteText (Join-Path $modGameDir 'azurlua-bootstrap.ini') $modBootstrap ([Text.Encoding]::Unicode)
     $modLauncher=if($modSettings -and $modSettings.Launcher){$modSettings.Launcher}else{''}
+    # Only inspect the selected game's adjacent install/version directories.
+    if(-not $modLauncher){
+        $gameParent=Split-Path -Parent $modGameDir
+        $launcherCandidates=New-Object 'System.Collections.Generic.List[string]'
+        $launcherCandidates.Add((Join-Path $gameParent 'launcher.exe'))
+        foreach($folder in @(Get-ChildItem -LiteralPath $gameParent -Directory -ErrorAction SilentlyContinue | Where-Object {($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0} | Sort-Object Name -Descending | Select-Object -First 64)){$launcherCandidates.Add((Join-Path $folder.FullName 'launcher.exe'))}
+        foreach($candidate in $launcherCandidates){
+            $resource=Join-Path (Split-Path -Parent $candidate) 'resources\app.asar'
+            if([IO.File]::Exists($candidate) -and [IO.File]::Exists($resource)){
+                try{NoLinks $candidate;NoLinks $resource;if((Get-FileHash -LiteralPath $resource -Algorithm SHA256).Hash -ieq '064b4527d62e0698003eb009ddaae0a400b07a25c350c1cc453343a31eb46cf5'){$modLauncher=$candidate;break}}catch{Write-Warning 'A launcher candidate could not be verified; left unchanged.'}
+            }
+        }
+    }
     $modNewSettings=[ordered]@{Game=$GameExe;Launcher=$modLauncher;RuntimeLibrary=$modRelease.runtime_library;Enabled=$modEnabled}
     WriteText $modSettingsFile ($modNewSettings | ConvertTo-Json -Depth 8) ([Text.UTF8Encoding]::new($false))
     $modEnabledText="[mods]`r`n";foreach($id in @($modEnabled.Keys | Sort-Object)){$modEnabledText+=$id+'='+[int]$modEnabled[$id]+"`r`n"}
@@ -219,6 +239,20 @@ try {
     [IO.File]::WriteAllText($modReceiptPath,($modReceipt | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
     Write-Output ('Installed AzurLua '+$modRelease.version+' by '+$modRelease.author+' at '+$InstallRoot)
     Write-Output ('Game EXE: '+$GameExe);Write-Output ('Backups: '+$modBackupRoot)
+    # Commit loader installation first. Native integration has its own verified backup/receipt.
+    if($modLauncher -and [IO.File]::Exists($modLauncher)){
+        try{
+            $pending=Join-Path $InstallRoot 'launcher\auto-pending.json';NoLinks $pending
+            $autoState=[ordered]@{product='AzurLua.AutoLauncher';launcher=$modLauncher}
+            if(-not [IO.File]::Exists($pending)){[IO.File]::WriteAllText($pending,($autoState | ConvertTo-Json),[Text.UTF8Encoding]::new($false))}
+            $storedAuto=Get-Content -LiteralPath $pending -Raw -Encoding UTF8 | ConvertFrom-Json
+            if($storedAuto.product -ne 'AzurLua.AutoLauncher' -or $storedAuto.launcher -ine $modLauncher){throw 'Existing unrelated automatic-integration state was preserved.'}
+            $integration=Start-Process -FilePath (Join-Path $InstallRoot 'AzurLuaLauncherSetup.exe') -ArgumentList @('--install',('"'+$InstallRoot+'"'),('"'+$modLauncher+'"')) -WindowStyle Hidden -Wait -PassThru
+            if($integration.ExitCode -eq 0){Remove-Item -LiteralPath $pending;Write-Output 'NATIVE_LAUNCHER_CONNECTED'}
+            elseif($integration.ExitCode -eq 2){Write-Output 'NATIVE_LAUNCHER_PENDING: manager will retry after the official launcher exits.'}
+            else{Write-Warning 'Native launcher integration could not complete; use the manager to review compatibility and retry.'}
+        }catch{Write-Warning ('Loader installed; native integration pending: '+$_.Exception.Message)}
+    }
     if(-not $NoLaunch){try{Start-Process -FilePath (Join-Path $InstallRoot 'AzurLuaModManager.exe') -WindowStyle Normal}catch{Write-Warning ('Installation completed. Open the manager manually: '+$_.Exception.Message)}}
     if(-not $NoUi){Add-Type -AssemblyName System.Windows.Forms;[Windows.Forms.MessageBox]::Show("AzurLua installation completed.`r`nStart the game normally, enter the open world, then use the manager.`r`n`r`nAuthor: horizon8964",'AzurLua Installer') | Out-Null}
 } catch {

@@ -1,6 +1,6 @@
 # Native launcher integration
 
-Click **接入启动器** after installing AzurLua, select the fully exited official `launcher.exe`, then reopen it. The cube inside the right edge of the start-game pill opens the HTML mod drawer. The original game launch/menu handlers are retained. **加载模组** controls `Loader.Enabled` for the next game process, preserving individual module choices.
+First installation detects the verified launcher in the selected game installation parent and its immediate version directories, then integrates it automatically. A running launcher is left untouched; a pending request is retried automatically by the manager after it exits. Unknown resource versions are preserved. **接入启动器** remains a manual fallback for custom locations. The cube inside the right edge of the start-game pill opens the HTML mod drawer. The original game launch/menu handlers are retained. **加载模组** controls `Loader.Enabled` for the next game process, preserving individual module choices.
 
 The .NET setup helper validates the known Chinese launcher 1.0.2.2 ASAR SHA-256, backs up original resources under the runtime backups directory and appends one guarded local preload require. Unchanged packed entries retain their original bytes. Its own preload integrity blocks are recalculated. Unknown launcher updates, linked paths and running launchers are rejected before modifying resources. No official files or game assets are distributed.
 

@@ -46,6 +46,16 @@ namespace AzLua {
         public override string ToString(){return (control?"Ctrl + ":"")+(alt?"Alt + ":"")+(shift?"Shift + ":"")+((System.Windows.Forms.Keys)key).ToString();}
     }
     public class Store {
+        // Quote for the Windows argv parser, including backslashes before quotes/end.
+        public static string QuoteArgument(string value) {
+            if(value==null)throw new ArgumentNullException("value");
+            var result=new StringBuilder("\"");int slashes=0;
+            foreach(char c in value){
+                if(c=='\\'){slashes++;continue;}
+                result.Append('\\',c=='"'?slashes*2+1:slashes);result.Append(c);slashes=0;
+            }
+            result.Append('\\',slashes*2);return result.Append('"').ToString();
+        }
         public readonly string Root;
         public Settings Config;
         public string ModsPath { get { return Path.Combine(Root,"mods"); } }

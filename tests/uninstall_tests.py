@@ -3,7 +3,7 @@ import ctypes,hashlib,json,os,pathlib,shutil,subprocess,tempfile,time,zipfile,sy
 p=pathlib.Path(__file__).resolve().parents[1]
 root=p/'build'/('uninstall-tests-'+str(time.time_ns()));root.mkdir()
 temporary=root/'Temp';temporary.mkdir();test_env=dict(os.environ,TEMP=str(temporary),TMP=str(temporary))
-setup=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else p/'release/GitHub-v0.2.15/AzurLua-0.2.15-Setup.exe'
+setup=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else p/'release/GitHub-v0.2.16/AzurLua-0.2.16-Setup.exe'
 fixture=root/'Fixture.exe';source=root/'Fixture.cs';source.write_text('class Client { static void Main(){System.Threading.Thread.Sleep(30000);} }')
 csc=pathlib.Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 subprocess.run([str(csc),'/nologo','/target:winexe','/platform:x64','/out:'+str(fixture),str(source)],check=True,capture_output=True)
