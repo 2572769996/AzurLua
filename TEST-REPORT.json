@@ -1,20 +1,22 @@
 {
   "schema": 1,
   "date": "2026-11-28",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "result": "PASS",
   "tests": [
-    "clean native/runtime/proxy/manager build and Lua lifecycle tests",
-    "manager core, roster, build, wardrobe, UID, first-person and vehicle UI regression tests",
-    "exact final EXE installation, upgrade preservation, busy-client rejection and rollback",
-    "Windows PowerShell 5.1 ZIP installer integrity and rollback tests",
-    "hash-checked uninstall, original restoration, modified/locked file preservation, retry, forged-receipt rejection and self-removal",
-    "actual installer UI, AzurPromilia.exe picker, author and cancel behavior",
-    "exact release payload hashes; empty bundled mods; independent ZIP imports start disabled"
+    "clean native/proxy/runtime/manager build and all existing manager UI and Lua lifecycle regressions",
+    "native browser DOM: control inside launch pill, no accidental game launch, original menu/start handlers, drawer, switches, React class repair and duplicate prevention",
+    "bridge: master load toggle, preserved individual choices, invalid commands and foreign-bootstrap rejection",
+    "native adapter: preload-only ASAR change, all other packed file bytes unchanged, integrity blocks, repeat install/remove, original backup hash, unknown updates and forged/corrupt backups",
+    "final single EXE installation, rollback, upgrade preservation including disabled master loading, busy-game rejection and temporary cleanup",
+    "final ZIP installer integrity/rollback under Windows PowerShell 5.1",
+    "hash uninstall: restoration, modified/locked preservation, retry, forged receipt rejection and self-removal",
+    "exact final installer native integration/uninstall: restore ASAR before helper deletion, preserved settings/retries and safe abort for changed resources",
+    "actual installer UI: default AzurPromilia.exe picker, branding and cancellation"
   ],
   "skipped": [
-    "historical 0.2.5 migration fixture: old ZIP unavailable"
+    "historical 0.2.5 migration fixture unavailable"
   ],
-  "client_scope": "Chinese client tested; international game/runtime compatibility not independently verified",
-  "package_scope": "Loader/manager only; no mods, game assets, personal configuration or cache experiments"
+  "compatibility": "Windows x64; runtime tested on Chinese game client; native launcher adapter restricted to verified Chinese 1.0.2.2 resource SHA-256. International clients and future launcher builds unverified.",
+  "scope": "Loader/manager/native integration helpers only; no bundled mods, official launcher archives, game assets, private configuration or logs."
 }

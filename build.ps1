@@ -16,6 +16,11 @@ $modCsc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $modReferences = @('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll')
 & $modCsc /nologo /utf8output /target:winexe /platform:x64 /optimize+ /out:dist\AzurLuaModManager.exe @modReferences manager\Core.cs manager\Program.cs
 if ($LASTEXITCODE -ne 0) { throw 'Manager build failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /optimize+ /main:AzLua.LauncherBridge /out:dist\AzurLuaLauncherBridge.exe @modReferences manager\Core.cs manager\Program.cs manager\LauncherBridge.cs
+if ($LASTEXITCODE -ne 0) { throw 'Launcher bridge build failed.' }
+& $modCsc /nologo /utf8output /target:winexe /platform:x64 /optimize+ /main:AzLua.NativeLauncherSetup /out:dist\AzurLuaLauncherSetup.exe @modReferences manager\Core.cs manager\NativeLauncherSetup.cs
+if ($LASTEXITCODE -ne 0) { throw 'Native launcher setup build failed.' }
+
 & $modCsc /nologo /utf8output /target:exe /platform:x64 /out:build\CoreTests.exe @modReferences manager\Core.cs tests\CoreTests.cs
 if ($LASTEXITCODE -ne 0) { throw 'Manager tests build failed.' }
 & .\build\CoreTests.exe (Join-Path $PSScriptRoot ('build\manager-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))

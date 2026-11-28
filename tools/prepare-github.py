@@ -1,7 +1,7 @@
 """Prepare loader and per-mod GitHub repositories locally; never publish."""
 import argparse,configparser,hashlib,json,pathlib,shutil,uuid,zipfile
 p=pathlib.Path(__file__).resolve().parents[1]
-a=argparse.ArgumentParser();a.add_argument('--version',default='0.2.14');a.add_argument('--mods-root',type=pathlib.Path);a.add_argument('--output-directory',type=pathlib.Path);a.add_argument('--mods-output-directory',type=pathlib.Path);args=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('--version',default='0.2.15');a.add_argument('--mods-root',type=pathlib.Path);a.add_argument('--output-directory',type=pathlib.Path);a.add_argument('--mods-output-directory',type=pathlib.Path);args=a.parse_args()
 version=args.version;out=(args.output_directory or p/'release'/('GitHub-v'+version)).resolve();modout=(args.mods_output_directory or p/'release'/'IndependentMods').resolve()
 stage=p/'build'/('github-v'+version+'-'+uuid.uuid4().hex);loader=stage/'AzurLua';loader.mkdir(parents=True)
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -10,7 +10,7 @@ for name in (f'AzurLua-{version}-Setup.exe',f'AzurLua-{version}-win-x64.zip'):
 all_mod_tests={'uid_display_tests.py','uid_render_tests.py','camera_nofade_tests.py','firstperson_tests.py','wardrobe_vm_tests.py','vm_tests.py','team_vm_tests.py','loadout_vm_tests.py','cold_start_tests.py','loadout_profile_fixture.lua','vehicle_tests.py','jenga_tests.py','wardrobe_skill_tests.py'}
 exclude={'build','dist','release','__pycache__','.git','.codex','logs','state','backups','config','diagnostics'}
 binary={'.exe','.dll','.obj','.lib','.pdb','.pyc','.pyo','.png','.jpg','.jpeg','.log','.zip'}
-for name in ['native','runtime','manager','proxy','installer','tools','tests','vendor','docs','build.ps1','native-build.cmd','README.md','DISCLAIMER.md','LICENSE','.gitignore']:
+for name in ['native','runtime','manager','launcher','proxy','installer','tools','tests','vendor','docs','build.ps1','native-build.cmd','README.md','DISCLAIMER.md','LICENSE','.gitignore']:
  folder=p/name
  for f in ([folder]if folder.is_file()else sorted(folder.rglob('*'))):
   if not f.is_file():continue
@@ -36,7 +36,7 @@ specs={
  'camera.firstperson':('AzurLua-FirstPerson',['firstperson_tests.py'],'第一人称','默认 **F7** 切换第一／第三人称，可自定义快捷键。隐藏头部、头发及关联头饰，保留身体和原角色骨骼、碰撞。支持视野、眼位高度、水平前移和稳定机位。机位以实际头颈定位，绘制前校正移动跟随。菜单、拍照和演出相机期间暂停，停用或还原后恢复相机和模型。已修正脖子偏心、前进跟随和低头看到模型内部，用户实测反馈正常。'),
  'camera.nofade':('AzurLua-NoFade',['camera_nofade_tests.py'],'角色反虚化','启用后关闭自机俯视和近距离虚化，保留原有碰撞和其他角色行为；停用恢复原参数。'),
  'wardrobe.local':('AzurLua-Wardrobe',['wardrobe_vm_tests.py','wardrobe_skill_tests.py'],'本地皮肤装扮','在管理器选择当前队伍中的角色及已存在本地的皮肤，点击应用。已实测涂山小玉“桃兔绮乐”和阿比“羽梦颂歌”的外观、技能及伤害。不下载游戏资源、不购买皮肤、不改变账号拥有状态。停止或点击全部还原可恢复。'),
- 'vehicle.local':('AzurLua-Vehicles',['vehicle_tests.py'],'载具本地试用','需要 AzurLua0.2.14+ 管理器。在模组配置中选择本地载具并骑乘；T 下车，停用恢复角色。'),
+ 'vehicle.local':('AzurLua-Vehicles',['vehicle_tests.py'],'载具本地试用','需要 AzurLua0.2.15+ 管理器。在模组配置中选择本地载具并骑乘；T 下车，停用恢复角色。'),
  'puzzle.jenga':('AzurLua-Jenga',['jenga_tests.py'],'搭建必定成功','进入搭建小游戏后直接点击鼠标，不使用 F9，不自动点击；退出或停用后还原。'),
  'uid.display':('AzurLua-UID',['uid_display_tests.py','uid_render_tests.py'],'UID 与玩家名称','支持保留、隐藏、自定义显示 UID，以及自定义本地玩家名称。覆盖大世界、个人信息和拍照预览／保存；绘制前处理避免首次闪现。自定义 UID 保留前导零，不改变真实账号标识。停用恢复原显示。')}
 module_meta=[];mods=args.mods_root or p/'mods'
@@ -81,7 +81,7 @@ with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
    z.write(f,mid+'/'+f.relative_to(folder).as_posix())
 (out/'SHA256SUMS.txt').write_text(hashlib.sha256(dest.read_bytes()).hexdigest()+'  '+name+'\\n',encoding='ascii')
 ''',encoding='utf8')
-  (target/'README.md').write_text('# '+repo+'\n\n**'+title+'** · '+mid+' **'+ver+'**\n\nAuthor: **horizon8964** · [MIT](LICENSE) · Windows x64\n\nThis repository contains only this optional mod. The loader and EXE manager are maintained separately in **AzurLua**.\n\n## 安装 / Install\n\n1. 先安装独立仓库 AzurLua 的 EXE 加载器（推荐 0.2.14，运行时脚本需 0.2.12+）。\n2. 从本仓库 Releases 下载 `'+mid+'-'+ver+'.zip`。\n3. 在管理器点击 **导入 Lua 模组**，选择 ZIP 后勾选启用；导入默认关闭。\n4. 正常启动游戏进入大世界，在管理器打开此模组配置。\n\n## 使用\n\n'+usage+'\n\n## Tests and packaging\n\nBuild the separate AzurLua source, then run:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\test.ps1 -LoaderRoot ..\\AzurLua\npython tools/package.py --output release\n```\n\nThe test fixture/runtime are supplied by the loader tree; module source is only under `mod/`. Packaging creates one ZIP that the manager can import and refuses to overwrite an existing archive.\n\n## Compatibility\n\nCurrently tested on the Chinese client. Other clients and game versions require runtime/API validation. No game models, textures, executables, personal configuration or runtime logs are included.\n',encoding='utf8')
+  (target/'README.md').write_text('# '+repo+'\n\n**'+title+'** · '+mid+' **'+ver+'**\n\nAuthor: **horizon8964** · [MIT](LICENSE) · Windows x64\n\nThis repository contains only this optional mod. The loader and EXE manager are maintained separately in **AzurLua**.\n\n## 安装 / Install\n\n1. 先安装独立仓库 AzurLua 的 EXE 加载器（推荐 0.2.15，运行时脚本需 0.2.12+）。\n2. 从本仓库 Releases 下载 `'+mid+'-'+ver+'.zip`。\n3. 在管理器点击 **导入 Lua 模组**，选择 ZIP 后勾选启用；导入默认关闭。\n4. 正常启动游戏进入大世界，在管理器打开此模组配置。\n\n## 使用\n\n'+usage+'\n\n## Tests and packaging\n\nBuild the separate AzurLua source, then run:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\test.ps1 -LoaderRoot ..\\AzurLua\npython tools/package.py --output release\n```\n\nThe test fixture/runtime are supplied by the loader tree; module source is only under `mod/`. Packaging creates one ZIP that the manager can import and refuses to overwrite an existing archive.\n\n## Compatibility\n\nCurrently tested on the Chinese client. Other clients and game versions require runtime/API validation. No game models, textures, executables, personal configuration or runtime logs are included.\n',encoding='utf8')
   (target/'RELEASE-NOTES.md').write_text('# '+repo+' '+ver+'\n\n'+usage+'\n\nDownload `'+mid+'-'+ver+'.zip`, then import it in AzurLua Mod Manager. This release contains only this mod. Author: horizon8964; MIT.\n',encoding='utf8')
   # ZIP root uses the module ID even though its repository stores source under mod/.
   zpath=assets/(mid+'-'+ver+'.zip')
