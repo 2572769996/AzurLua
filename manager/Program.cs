@@ -16,7 +16,7 @@ namespace AzLua {
         readonly HashSet<string> reloads=new HashSet<string>();
         static readonly Color Background=Color.FromArgb(18,24,37),Surface=Color.FromArgb(31,41,59),Ink=Color.FromArgb(230,237,247),Muted=Color.FromArgb(157,175,198);
         public MainForm(Store value) {
-            store=value;Text="AzurLua Mod Manager · 0.2.13";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
+            store=value;Text="AzurLua Mod Manager · 0.2.14";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
             BackColor=Background;ForeColor=Ink;Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
             var root=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(22),ColumnCount=1,RowCount=8};Controls.Add(root);
             root.RowStyles.Add(new RowStyle(SizeType.Absolute,54));root.RowStyles.Add(new RowStyle(SizeType.Absolute,86));root.RowStyles.Add(new RowStyle(SizeType.Absolute,42));
@@ -70,7 +70,7 @@ namespace AzLua {
             };
             FormClosed+=(s,e)=>{wait.Stop();wait.Dispose();};wait.Start();Report("正在等待停止回执，再重新读取脚本。");
         }
-        void Configure(){var mod=Selected();if(mod.Id=="camera.firstperson"){using(var camera=new FirstPersonForm(store,mod))camera.ShowDialog(this);return;}if(mod.Id=="uid.display"){using(var uid=new UidForm(store,mod))uid.ShowDialog(this);return;}if(mod.Id=="trial.party"){using(var trial=new TrialForm(store,mod))trial.ShowDialog(this);return;}if(mod.Id=="wardrobe.local"){using(var wardrobe=new WardrobeForm(store,mod))wardrobe.ShowDialog(this);return;}using(var dialog=new Form{Text=mod.Name+" · 配置",Size=new Size(660,460),StartPosition=FormStartPosition.CenterParent,Font=Font}){
+        void Configure(){var mod=Selected();if(mod.Id=="vehicle.local"){using(var vehicle=new VehicleForm(store,mod))vehicle.ShowDialog(this);return;}if(mod.Id=="camera.firstperson"){using(var camera=new FirstPersonForm(store,mod))camera.ShowDialog(this);return;}if(mod.Id=="uid.display"){using(var uid=new UidForm(store,mod))uid.ShowDialog(this);return;}if(mod.Id=="trial.party"){using(var trial=new TrialForm(store,mod))trial.ShowDialog(this);return;}if(mod.Id=="wardrobe.local"){using(var wardrobe=new WardrobeForm(store,mod))wardrobe.ShowDialog(this);return;}using(var dialog=new Form{Text=mod.Name+" · 配置",Size=new Size(660,460),StartPosition=FormStartPosition.CenterParent,Font=Font}){
             var grid=new DataGridView{Dock=DockStyle.Fill,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,AllowUserToAddRows=true};grid.Columns.Add("key","配置键");grid.Columns.Add("value","值");foreach(var p in store.ReadOptions(mod))grid.Rows.Add(p.Key,p.Value);
             var save=new Button{Text="保存配置",Dock=DockStyle.Bottom,Height=40};save.Click+=(s,e)=>Guard(()=>{var values=new Dictionary<string,string>();foreach(DataGridViewRow row in grid.Rows){if(row.IsNewRow)continue;string key=Convert.ToString(row.Cells[0].Value).Trim();if(key.Length==0)continue;values.Add(key,Convert.ToString(row.Cells[1].Value));}store.SaveOptions(mod,values);dialog.DialogResult=DialogResult.OK;dialog.Close();Report("配置已保存；模块在下次配置检查时读取。");});dialog.Controls.Add(grid);dialog.Controls.Add(save);dialog.ShowDialog(this);
         }}
@@ -169,6 +169,27 @@ namespace AzLua {
             else{var items=Enumerable.Range(0,3).Select(i=>{builds[i].slot=i;builds[i].hero_id=String.IsNullOrEmpty(signature)?preferred[i]:SelectedHero(i);builds[i].level=(int)levels[i].Value;return builds[i];}).ToArray();store.SaveTrialTeam(mod,items,binding,action);for(int i=0;i<3;i++)preferred[i]=items[i].hero_id;}
             state.Text=action==null?"配置已保存；"+binding+" 应用或还原当前配置。":"操作已提交，等待游戏回执。";
         }catch(Exception error){MessageBox.Show(this,error.Message,"三人试用编队");}}
+    }
+    public class VehicleForm : Form {
+        readonly Store store;readonly Mod mod;readonly ComboBox vehicles=new ComboBox();readonly Label state=new Label();readonly Button ride=new Button(),leave=new Button();readonly Timer clock=new Timer();
+        string signature="";int preferred=500927;
+        public VehicleForm(Store owner,Mod item){
+            store=owner;mod=item;Text="载具 · 本地试用";Size=new Size(680,340);MinimumSize=Size;StartPosition=FormStartPosition.CenterParent;Font=new Font("Microsoft YaHei UI",10);
+            var options=store.ReadOptions(mod);int saved;if(options.ContainsKey("vehicle_id")&&Int32.TryParse(options["vehicle_id"],out saved)&&saved>0)preferred=saved;
+            var root=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(20),ColumnCount=2,RowCount=4};root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,90));root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,46));root.RowStyles.Add(new RowStyle(SizeType.Absolute,48));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,44));Controls.Add(root);
+            vehicles.DropDownStyle=ComboBoxStyle.DropDownList;vehicles.Dock=DockStyle.Fill;root.Controls.Add(new Label{Text="载具",AutoSize=true},0,0);root.Controls.Add(vehicles,1,0);
+            var help=new Label{Text="本地试用，使用游戏原有移动与飞行控制。\nT 下车；也可点击下方按钮恢复角色操控。",Dock=DockStyle.Fill,AutoSize=false};root.Controls.Add(help,0,1);root.SetColumnSpan(help,2);state.Dock=DockStyle.Fill;state.AutoEllipsis=true;root.Controls.Add(state,0,2);root.SetColumnSpan(state,2);
+            var actions=new FlowLayoutPanel{Dock=DockStyle.Fill};ride.Text="骑乘选中载具";leave.Text="下车／还原";ride.AutoSize=leave.AutoSize=true;actions.Controls.Add(ride);actions.Controls.Add(leave);root.Controls.Add(actions,0,3);root.SetColumnSpan(actions,2);
+            ride.Click+=(s,e)=>Send("ride");leave.Click+=(s,e)=>Send("leave");vehicles.SelectedIndexChanged+=(s,e)=>RefreshState();clock.Interval=700;clock.Tick+=(s,e)=>RefreshState();clock.Start();FormClosed+=(s,e)=>clock.Dispose();RefreshState();
+        }
+        void RefreshState(){try{
+            var items=store.ReadVehicleCatalog();string stamp=String.Join("|",items.Select(x=>x.id+":"+x.name+":"+x.kind+":"+x.local_available));
+            if(stamp!=signature&&!vehicles.DroppedDown){var selected=vehicles.SelectedItem as VehicleEntry;int wanted=selected==null?preferred:selected.id;signature=stamp;vehicles.BeginUpdate();try{vehicles.Items.Clear();foreach(var row in items.OrderBy(x=>x.id)){vehicles.Items.Add(row);if(row.id==wanted)vehicles.SelectedItem=row;}if(vehicles.SelectedIndex<0&&vehicles.Items.Count>0)vehicles.SelectedIndex=0;}finally{vehicles.EndUpdate();}}
+            var status=store.LiveStatus();var current=status==null||status.mods==null?null:status.mods.FirstOrDefault(x=>x.id==mod.Id);var chosen=vehicles.SelectedItem as VehicleEntry;
+            state.Text=current==null?"请进入大世界并启用载具模组。":current.message;
+            ride.Enabled=chosen!=null&&chosen.local_available&&current!=null&&(current.state=="ready"||current.state=="active"||current.state=="error");leave.Enabled=current!=null&&(current.state=="active"||current.state=="creating"||current.state=="leaving");
+        }catch(Exception error){state.Text="等待载具目录："+error.Message;ride.Enabled=false;}}
+        void Send(string action){try{var row=vehicles.SelectedItem as VehicleEntry;store.VehicleCommand(mod,action,row==null?0:row.id);if(action=="ride")preferred=row.id;state.Text="操作已提交，等待游戏回执。";}catch(Exception error){MessageBox.Show(this,error.Message,"载具试用");}}
     }
     public class WardrobeForm : Form {
         readonly Store store;readonly Mod mod;

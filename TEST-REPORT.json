@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "version": "0.2.14",
+  "result": "PASS",
+  "tests": [
+    "clean native/runtime/proxy/manager build and Lua lifecycle tests",
+    "manager core, roster, build, wardrobe, UID, first-person and vehicle UI regression tests",
+    "exact final EXE installation, upgrade preservation, busy-client rejection and rollback",
+    "Windows PowerShell 5.1 ZIP installer integrity and rollback tests",
+    "hash-checked uninstall, original restoration, modified/locked file preservation, retry, forged-receipt rejection and self-removal",
+    "actual installer UI, AzurPromilia.exe picker, author and cancel behavior",
+    "exact release payload hashes; empty bundled mods; independent ZIP imports start disabled"
+  ],
+  "skipped": [
+    "historical 0.2.5 migration fixture: old ZIP unavailable"
+  ],
+  "client_scope": "Chinese client tested; international game/runtime compatibility not independently verified",
+  "package_scope": "Loader/manager only; no mods, game assets, personal configuration or cache experiments"
+}
