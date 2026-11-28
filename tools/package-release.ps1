@@ -1,4 +1,4 @@
-﻿param([string]$Version='0.2.17',[string]$OutputDirectory)
+﻿param([string]$Version='0.2.18',[string]$OutputDirectory)
 $ErrorActionPreference='Stop'
 $modProject=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if(-not $OutputDirectory){$OutputDirectory=Join-Path $modProject ('release\GitHub-v'+$Version)}
