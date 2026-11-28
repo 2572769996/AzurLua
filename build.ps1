@@ -20,6 +20,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Manager build failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Launcher bridge build failed.' }
 & $modCsc /nologo /utf8output /target:winexe /platform:x64 /optimize+ /main:AzLua.NativeLauncherSetup /out:dist\AzurLuaLauncherSetup.exe @modReferences manager\Core.cs manager\NativeLauncherSetup.cs
 if ($LASTEXITCODE -ne 0) { throw 'Native launcher setup build failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:LauncherArgumentsTests /out:build\LauncherArgumentsTests.exe @modReferences manager\Core.cs manager\Program.cs tests\LauncherArgumentsTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Launcher argument tests build failed.' }
+& .\build\LauncherArgumentsTests.exe (Join-Path $PSScriptRoot ('build\launcher-args-tests-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+if ($LASTEXITCODE -ne 0) { throw 'Launcher argument tests failed.' }
+& $modCsc /nologo /utf8output /target:exe /platform:x64 /main:LauncherAutoTests /out:build\LauncherAutoTests.exe @modReferences manager\Core.cs manager\Program.cs tests\LauncherAutoTests.cs
+if ($LASTEXITCODE -ne 0) { throw 'Launcher auto-integration fixture build failed.' }
+
+
 
 & $modCsc /nologo /utf8output /target:exe /platform:x64 /out:build\CoreTests.exe @modReferences manager\Core.cs tests\CoreTests.cs
 if ($LASTEXITCODE -ne 0) { throw 'Manager tests build failed.' }

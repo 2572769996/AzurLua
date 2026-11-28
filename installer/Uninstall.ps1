@@ -54,6 +54,13 @@ try{
     }
     if($plan.Count -eq 0){throw 'The uninstall receipt has no owned files.'}
     # Restore the launcher before removing the bridge it requires. Verify the helper first.
+    # Let bounded automatic integration finish before changing/removing its helpers.
+    foreach($p in @(Get-Process -Name AzurLuaLauncherSetup -ErrorAction SilentlyContinue)){
+        $helperPath=$null;try{$helperPath=$p.Path}catch{}
+        if(-not $helperPath -or (FullPath $helperPath) -ieq (Join-Path $InstallRoot 'AzurLuaLauncherSetup.exe')){
+            if(-not $p.WaitForExit(5000)){throw 'Close the native launcher integration dialog before updating or uninstalling.'}
+        }
+    }
     $nativeReceipt=Join-Path $InstallRoot 'launcher\native-install.json'
     if(Test-Path -LiteralPath $nativeReceipt){
         NoLinks $nativeReceipt
