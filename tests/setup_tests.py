@@ -5,7 +5,7 @@ root=project/'build'/('setup-tests-'+str(time.time_ns()));root.mkdir()
 temporary=root/'Temp';temporary.mkdir();test_env=dict(os.environ,TEMP=str(temporary),TMP=str(temporary))
 bundle=root/'single executable';bundle.mkdir()
 setup=bundle/'AzurLua-Setup.exe'
-shutil.copy2(pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else project/'release/GitHub-v0.2.14/AzurLua-0.2.14-Setup.exe',setup)
+shutil.copy2(pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else project/'release/GitHub-v0.2.15/AzurLua-0.2.15-Setup.exe',setup)
 assert [p.name for p in bundle.iterdir()]==[setup.name]
 source=root/'BusyClient.cs';source.write_text('class Client { static void Main() { System.Threading.Thread.Sleep(30000); } }')
 fixture=root/'BusyClient.exe'
@@ -35,7 +35,9 @@ print('PASS one standalone EXE installs its embedded payload, preserves the prev
 options=runtime/'config/trial.party.ini';options.write_text('[options]\nhero_id=101003\nlevel=60\nrevision=keep\n',encoding='utf16')
 old_options=options.read_bytes();(runtime/'enabled.ini').write_text('[mods]\ntrial.party=0\ncustom.mod=1\n',encoding='utf16')
 custom=runtime/'mods/custom.mod/main.lua';custom.parent.mkdir();custom.write_text('keep')
+bootstrap=game.parent/'azurlua-bootstrap.ini';bootstrap.write_text(bootstrap.read_text(encoding='utf16').replace('Enabled=1','Enabled=0'),encoding='utf16')
 code,text=install(game,runtime);assert code==0,text
+assert 'Enabled=0' in bootstrap.read_text(encoding='utf16'),'Upgrade reset the master load checkbox'
 assert options.read_bytes()==old_options and custom.read_text()=='keep'
 settings=json.loads((runtime/'settings.json').read_text(encoding='utf8'));assert not settings['Enabled']['trial.party'] and settings['Enabled']['custom.mod']
 print('PASS standalone EXE upgrade preserves character options, enabled states and custom mods')

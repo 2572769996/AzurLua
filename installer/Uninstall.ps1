@@ -53,6 +53,24 @@ try{
         $plan.Add([pscustomobject]@{path=$target;expected=$entry.installed_sha256;backup=$backup;backup_hash=$backupHash})
     }
     if($plan.Count -eq 0){throw 'The uninstall receipt has no owned files.'}
+    # Restore the launcher before removing the bridge it requires. Verify the helper first.
+    $nativeReceipt=Join-Path $InstallRoot 'launcher\native-install.json'
+    if(Test-Path -LiteralPath $nativeReceipt){
+        NoLinks $nativeReceipt
+        $nativeSetup=Join-Path $InstallRoot 'AzurLuaLauncherSetup.exe'
+        $owned=@($plan | Where-Object path -EQ $nativeSetup)
+        $nativeRecord=Get-Content -LiteralPath $nativeReceipt -Raw -Encoding UTF8 | ConvertFrom-Json
+        $alreadyRestored=$false
+        if($nativeRecord.target -and [IO.Path]::GetFileName($nativeRecord.target) -eq 'app.asar'){
+            NoLinks $nativeRecord.target
+            if([IO.File]::Exists($nativeRecord.target)){$alreadyRestored=(Get-FileHash -LiteralPath $nativeRecord.target -Algorithm SHA256).Hash -ieq '064b4527d62e0698003eb009ddaae0a400b07a25c350c1cc453343a31eb46cf5'}
+        }
+        if(-not $alreadyRestored){
+            if($owned.Count -ne 1 -or -not [IO.File]::Exists($nativeSetup) -or (Get-FileHash -LiteralPath $nativeSetup -Algorithm SHA256).Hash -ine $owned[0].expected){throw 'Native launcher restore helper is missing or changed; integration files preserved.'}
+            $nativeProcess=Start-Process -FilePath $nativeSetup -ArgumentList @('--remove',('"'+$InstallRoot+'"')) -WindowStyle Hidden -Wait -PassThru
+            if($nativeProcess.ExitCode -ne 0){throw 'Exit the official launcher completely from its tray and retry uninstall. Native integration files were preserved.'}
+        }
+    }
     Add-Type -Path (Join-Path (Split-Path -Parent $CatalogPath) 'HashFileActions.cs')
     $results=New-Object 'System.Collections.Generic.List[object]';$preserved=0
     # Detach the game entry first. Uninstall.exe is processed last.

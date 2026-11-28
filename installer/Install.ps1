@@ -164,7 +164,18 @@ try {
         if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $file.sha256){throw ('Installed file verification failed: '+$file.path)}
     }
     $modRuntime=SafePath $InstallRoot $modRelease.runtime_library
-    $modBootstrap="[Loader]`r`nEnabled=1`r`nGame=$GameExe`r`nLibrary=$modRuntime`r`nLogDirectory=$InstallRoot\logs`r`nDelayMs=0`r`n"
+    $modLoadEnabled=1
+    $oldBootstrap=Join-Path $modGameDir 'azurlua-bootstrap.ini'
+    if($modPrevious -and [IO.File]::Exists($oldBootstrap)){
+        NoLinks $oldBootstrap
+        $loaderSection=$false
+        foreach($raw in [IO.File]::ReadAllLines($oldBootstrap)){
+            $line=$raw.Trim()
+            if($line.StartsWith('[')){$loaderSection=$line -ieq '[Loader]';continue}
+            if($loaderSection -and $line -match '^Enabled\s*=\s*([01])\s*$'){$modLoadEnabled=[int]$matches[1]}
+        }
+    }
+    $modBootstrap="[Loader]`r`nEnabled=$modLoadEnabled`r`nGame=$GameExe`r`nLibrary=$modRuntime`r`nLogDirectory=$InstallRoot\logs`r`nDelayMs=0`r`n"
     WriteText (Join-Path $modGameDir 'azurlua-bootstrap.ini') $modBootstrap ([Text.Encoding]::Unicode)
     $modLauncher=if($modSettings -and $modSettings.Launcher){$modSettings.Launcher}else{''}
     $modNewSettings=[ordered]@{Game=$GameExe;Launcher=$modLauncher;RuntimeLibrary=$modRelease.runtime_library;Enabled=$modEnabled}

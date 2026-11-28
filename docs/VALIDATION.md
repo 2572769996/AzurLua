@@ -1,6 +1,6 @@
 ﻿# Validation and limits
 
-Version 0.2.14 · horizon8964 · 2026-11-28
+Version 0.2.15 · horizon8964 · 2026-11-28
 
 Vehicle UI coverage includes catalog schema/local-resource validation, saved selection, atomic command rejection, native runtime receipts, and ready/creating/active/loading states. The separate vehicle mod was tested interactively for ground and flight models, movement, T dismount and restoration; this does not establish compatibility with every vehicle, region or game update. The native loader/runtime are unchanged.
 
@@ -15,3 +15,5 @@ Three-slot local replacement, switching, skills, damage, hotkey restoration, con
 This release changes installation to a loader-only payload. Fresh installation must produce an empty mod directory, no module defaults and an empty enabled map. Upgrade tests preserve existing modules and preferences. Release validation includes exact installer payload hashes, standalone EXE extraction, Windows PowerShell 5.1 installation, rollback, hash-checked uninstall and independent mod import in the disabled state. The accompanying TEST-REPORT.json records final artifact checks.
 
 Only the Chinese game client has been verified. Selecting an international EXE successfully does not establish runtime/API compatibility. Local character levels and equipment do not establish which values the server uses for final damage calculation. No game resources or personal runtime logs/configuration are included in the release or public source archive.
+
+Native launcher 0.2.15 validation covers actual ASAR fixtures, unchanged packed content and updated preload integrity, repeat installation/removal, forged/corrupt backup and foreign-update preservation, real browser DOM behavior and native bridge boundaries. The final single EXE was tested for installer/uninstaller ordering, restoration before helper deletion, safe abort and retry. Launcher integration is limited to the verified resource hash; it is configured explicitly after installation.
