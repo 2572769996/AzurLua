@@ -1,4 +1,4 @@
-﻿param([string]$Version='0.2.16',[string]$OutputDirectory)
+﻿param([string]$Version='0.2.17',[string]$OutputDirectory)
 $ErrorActionPreference='Stop'
 $modProject=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if(-not $OutputDirectory){$OutputDirectory=Join-Path $modProject ('release\GitHub-v'+$Version)}
@@ -16,6 +16,8 @@ $modRuntimeName='AzurLuaHost.0.2.2.dll'
 Copy-Item -LiteralPath (Join-Path $modProject 'dist\AzurLuaHost.dll') -Destination (Join-Path $modPayload $modRuntimeName)
 foreach($name in @('AzurLuaModManager.exe','README.md','VALIDATION.md','LICENSE')){Copy-Item -LiteralPath (Join-Path $modProject ('dist\'+$name)) -Destination (Join-Path $modPayload $name)}
 foreach($name in @('AzurLuaLauncherBridge.exe','AzurLuaLauncherSetup.exe')){Copy-Item -LiteralPath (Join-Path $modProject ('dist\'+$name)) -Destination (Join-Path $modPayload $name)}
+[IO.Directory]::CreateDirectory((Join-Path $modPayload 'catalog')) | Out-Null
+Copy-Item -LiteralPath (Join-Path $modProject 'catalog\mods.json') -Destination (Join-Path $modPayload 'catalog\mods.json')
 [IO.Directory]::CreateDirectory((Join-Path $modPayload 'launcher')) | Out-Null
 Copy-Item -LiteralPath (Join-Path $modProject 'launcher\integration.js') -Destination (Join-Path $modPayload 'launcher\integration.js')
 [IO.Directory]::CreateDirectory((Join-Path $modPayload 'runtime')) | Out-Null

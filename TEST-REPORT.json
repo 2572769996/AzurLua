@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-11-28",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "result": "PASS",
   "tests": [
     "actual manager button regression: reproduced the 0.2.15 trailing-backslash quote corruption; corrected child argv verified via real Windows process startup",
@@ -19,11 +19,16 @@
     "busy launcher retained, pending state queued, actual manager automatically retries with trailing runtime separator after exit",
     "unknown launcher resources preserved, original loader install/uninstall still usable",
     "live local 0.2.15 to 0.2.16 upgrade: all mod/config bytes, module choices and graphics chain verified unchanged",
-    "user confirmed local 0.2.16 test normal"
+    "user confirmed local 0.2.16 test normal",
+    "catalog schema and owner/repository/asset URL checks; cached/offline fallback; SHA256, manifest ID/version, traversal and executable rejection",
+    "real standalone catalog UI: author/tag filtering, background worker completion on UI thread, disabled imports and installed-item protection",
+    "native HTML catalog UI: all/uninstalled/installed views, tag search, download/import and installed-state rendering without game launch",
+    "anonymous HTTPS download of all seven public release ZIPs, each SHA256 verified and imported disabled into isolated fixture runtime",
+    "actual bridge catalog/download RPC including invalid ID rejection and existing-choice preservation"
   ],
   "skipped": [
     "historical 0.2.5 migration fixture unavailable"
   ],
   "compatibility": "Windows x64; runtime tested on Chinese game client; native launcher adapter restricted to verified Chinese 1.0.2.2 resource SHA-256. International clients and future launcher builds unverified.",
-  "scope": "Loader/manager/native integration helpers only; no bundled mods, official launcher archives, game assets, private configuration or logs."
+  "scope": "Loader/manager/native integration helpers plus metadata index only; no bundled mods, official archives, credentials or runtime logs."
 }
