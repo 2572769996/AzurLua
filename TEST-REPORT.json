@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-11-28",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "result": "PASS",
   "tests": [
     "actual manager button regression: reproduced the 0.2.15 trailing-backslash quote corruption; corrected child argv verified via real Windows process startup",
@@ -24,7 +24,13 @@
     "real standalone catalog UI: author/tag filtering, background worker completion on UI thread, disabled imports and installed-item protection",
     "native HTML catalog UI: all/uninstalled/installed views, tag search, download/import and installed-state rendering without game launch",
     "anonymous HTTPS download of all seven public release ZIPs, each SHA256 verified and imported disabled into isolated fixture runtime",
-    "actual bridge catalog/download RPC including invalid ID rejection and existing-choice preservation"
+    "actual bridge catalog/download RPC including invalid ID rejection and existing-choice preservation",
+    "450 trusted pointer center/edge/blank-padding clicks across five DPI scales and two CSS zoom levels",
+    "original header exclusion on drawer open, independent uncovered drag strip, original header restoration on close",
+    "actual elevated Electron hit testing: overlapping header returned HTCAPTION despite correct DOM boxes; exclusion restored client-area hits",
+    "checkbox loaded-but-disabled reproduction, recovery after refresh, cancel/recheck and stale-read race preservation",
+    "user confirmed all toolbar padding, master checkbox toggle and uncovered window dragging normal",
+    "temporary diagnostic loader removed; hooks stopped and diagnostic resources archived outside payload"
   ],
   "skipped": [
     "historical 0.2.5 migration fixture unavailable"

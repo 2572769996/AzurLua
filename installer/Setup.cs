@@ -15,8 +15,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("AzurLua Mod Manager")]
 [assembly: AssemblyCompany("horizon8964")]
 [assembly: AssemblyCopyright("horizon8964")]
-[assembly: AssemblyVersion("0.2.17.0")]
-[assembly: AssemblyFileVersion("0.2.17.0")]
+[assembly: AssemblyVersion("0.2.18.0")]
+[assembly: AssemblyFileVersion("0.2.18.0")]
 
 namespace AzurLuaSetup {
     sealed class Options {
@@ -44,7 +44,7 @@ namespace AzurLuaSetup {
         }
     }
     static class Installer {
-        public const string Version="0.2.17";
+        public const string Version="0.2.18";
         public const string DefaultGame="AzurPromilia.exe";
         public static string FindDefaultGame() {
             string own=AppDomain.CurrentDomain.BaseDirectory;
