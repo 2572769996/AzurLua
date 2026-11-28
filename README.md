@@ -41,6 +41,20 @@ The ZIP distribution is also available: extract `AzurLua-0.2.13-win-x64.zip` and
 
 See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.13.md).
 
+## 模组下载与使用说明 / Mods
+
+按需下载下表中的 **mod ZIP**，在管理器点击 **导入 Lua 模组**，选择 ZIP 后勾选启用。点击“仓库／使用说明”可查看对应模组的安装、配置和操作说明。ZIP 链接指向当前已发布版本，后续更新可在“最新 Release”中查看。
+
+Download a mod ZIP below, import it with **导入 Lua 模组**, and enable it. Each repository README provides its usage instructions; the latest-release links also show future updates.
+
+| 模组 | 仓库与使用说明 | 最新 Release | 当前 ZIP 下载 |
+| --- | --- | --- | --- |
+| 试用编队（默认 F8） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-TrialParty) | [最新 Release](https://github.com/horizon8964/AzurLua-TrialParty/releases/latest) | [v0.3.4 ZIP](https://github.com/horizon8964/AzurLua-TrialParty/releases/download/v0.3.4/trial.party-0.3.4.zip) |
+| 第一人称（默认 F7） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-FirstPerson) | [最新 Release](https://github.com/horizon8964/AzurLua-FirstPerson/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.0/camera.firstperson-0.1.0.zip) |
+| 角色反虚化 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-NoFade) | [最新 Release](https://github.com/horizon8964/AzurLua-NoFade/releases/latest) | [v0.1.1 ZIP](https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.1/camera.nofade-0.1.1.zip) |
+| 本地皮肤装扮 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Wardrobe) | [最新 Release](https://github.com/horizon8964/AzurLua-Wardrobe/releases/latest) | [v0.1.1 ZIP](https://github.com/horizon8964/AzurLua-Wardrobe/releases/download/v0.1.1/wardrobe.local-0.1.1.zip) |
+| UID／玩家名称 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-UID) | [最新 Release](https://github.com/horizon8964/AzurLua-UID/releases/latest) | [v0.2.1 ZIP](https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.1/uid.display-0.2.1.zip) |
+
 ## Uninstall
 
 Exit the game, then use **卸载 AzurLua** in the manager or run the installed `Uninstall.exe`. Uninstallation checks recorded paths and SHA-256 values before removing individual files. Original backups are verified before restoration. Changed files, unknown files, other mods, personal data and backups are preserved. Locked files remain available for a later retry; results are written to `uninstall-report.json`.
