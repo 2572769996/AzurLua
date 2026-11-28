@@ -16,7 +16,7 @@ namespace AzLua {
         readonly HashSet<string> reloads=new HashSet<string>();
         static readonly Color Background=Color.FromArgb(18,24,37),Surface=Color.FromArgb(31,41,59),Ink=Color.FromArgb(230,237,247),Muted=Color.FromArgb(157,175,198);
         public MainForm(Store value) {
-            store=value;Text="AzurLua Mod Manager · 0.2.16";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
+            store=value;Text="AzurLua Mod Manager · 0.2.17";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
             BackColor=Background;ForeColor=Ink;Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
             var root=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(22),ColumnCount=1,RowCount=8};Controls.Add(root);
             root.RowStyles.Add(new RowStyle(SizeType.Absolute,54));root.RowStyles.Add(new RowStyle(SizeType.Absolute,86));root.RowStyles.Add(new RowStyle(SizeType.Absolute,42));
@@ -26,7 +26,7 @@ namespace AzLua {
             var paths=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=2};paths.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,120));paths.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));paths.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,88));
             PathRow(paths,0,"游戏 EXE",game,store.Config.Game);PathRow(paths,1,"启动器（选填）",launcher,store.Config.Launcher);root.Controls.Add(paths,0,1);
             var toolbar=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false};PaintBox(search);search.Width=260;search.TextChanged+=(s,e)=>Render();toolbar.Controls.Add(search);
-            toolbar.Controls.Add(Button("导入 Lua 模组",Import));toolbar.Controls.Add(Button("刷新",RefreshMods));toolbar.Controls.Add(Button("模组文件夹",()=>Open(store.ModsPath)));toolbar.Controls.Add(Button("运行日志",()=>Open(Path.Combine(store.Root,"logs"))));root.Controls.Add(toolbar,0,2);
+            toolbar.Controls.Add(Button("获取模组",()=>{using(var catalog=new CatalogForm(new Store(store.Root)))catalog.ShowDialog(this);RefreshMods();}));toolbar.Controls.Add(Button("导入 Lua 模组",Import));toolbar.Controls.Add(Button("刷新",RefreshMods));toolbar.Controls.Add(Button("模组文件夹",()=>Open(store.ModsPath)));toolbar.Controls.Add(Button("运行日志",()=>Open(Path.Combine(store.Root,"logs"))));root.Controls.Add(toolbar,0,2);
             list.Dock=DockStyle.Fill;list.View=View.Details;list.CheckBoxes=true;list.FullRowSelect=true;list.MultiSelect=false;list.HideSelection=false;list.BackColor=Surface;list.ForeColor=Ink;list.BorderStyle=BorderStyle.None;
             list.Columns.Add("模组",300);list.Columns.Add("版本",80);list.Columns.Add("运行状态",150);list.Columns.Add("模块 ID",190);list.Columns.Add("依赖",180);
             list.ItemCheck+=Toggle;list.SelectedIndexChanged+=(s,e)=>ShowDetail();root.Controls.Add(list,0,3);

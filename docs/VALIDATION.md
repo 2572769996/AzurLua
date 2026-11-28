@@ -1,6 +1,6 @@
 ﻿# Validation and limits
 
-Version 0.2.16 · horizon8964 · 2026-11-28
+Version 0.2.17 · horizon8964 · 2026-11-28
 
 Vehicle UI coverage includes catalog schema/local-resource validation, saved selection, atomic command rejection, native runtime receipts, and ready/creating/active/loading states. The separate vehicle mod was tested interactively for ground and flight models, movement, T dismount and restoration; this does not establish compatibility with every vehicle, region or game update. The native loader/runtime are unchanged.
 
@@ -16,8 +16,10 @@ This release changes installation to a loader-only payload. Fresh installation m
 
 Only the Chinese game client has been verified. Selecting an international EXE successfully does not establish runtime/API compatibility. Local character levels and equipment do not establish which values the server uses for final damage calculation. No game resources or personal runtime logs/configuration are included in the release or public source archive.
 
-Native launcher 0.2.16 validation covers actual ASAR fixtures, unchanged packed content and updated preload integrity, repeat installation/removal, forged/corrupt backup and foreign-update preservation, real browser DOM behavior and native bridge boundaries. The final single EXE was tested for installer/uninstaller ordering, restoration before helper deletion, safe abort and retry. Launcher integration is limited to the verified resource hash; it is auto-detected for verified adjacent installation layouts, with a manual fallback.
+Native launcher 0.2.17 validation covers actual ASAR fixtures, unchanged packed content and updated preload integrity, repeat installation/removal, forged/corrupt backup and foreign-update preservation, real browser DOM behavior and native bridge boundaries. The final single EXE was tested for installer/uninstaller ordering, restoration before helper deletion, safe abort and retry. Launcher integration is limited to the verified resource hash; it is auto-detected for verified adjacent installation layouts, with a manual fallback.
 
-0.2.16 additionally captures argv from the actual manager button child process using the same trailing runtime-directory separator as AppDomain.BaseDirectory. The prior release was confirmed to append a literal quote to the path; the fix passes this reproduction and native Windows roundtrips for empty, quoted, Unicode and trailing-backslash arguments.
+0.2.17 additionally captures argv from the actual manager button child process using the same trailing runtime-directory separator as AppDomain.BaseDirectory. The prior release was confirmed to append a literal quote to the path; the fix passes this reproduction and native Windows roundtrips for empty, quoted, Unicode and trailing-backslash arguments.
 
 Automatic first-install coverage includes versioned adjacent discovery, no-selection integration, original restoration on uninstall, busy-launcher pending state, actual manager retry after exit, and unsupported-resource preservation. The live local upgrade preserved all module/config bytes and choices; the user confirmed normal operation.
+
+Online catalog coverage: seven real anonymous public GitHub downloads with pinned SHA-256, catalog/schema/URL constraints, manifest identity/version checks, malicious archive and overwrite rejection, offline metadata fallback, native HTML gallery interactions, standalone WinForms background download behavior, and the real bridge RPC. All imported fixture modules remained disabled.
