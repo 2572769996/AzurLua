@@ -1,4 +1,4 @@
-# AzurLua 0.2.18
+# AzurLua 0.2.19
 
 Author: **horizon8964** · MIT · Windows x64
 
@@ -6,7 +6,7 @@ This package installs the AzurLua native runtime, EXE mod manager and hash-check
 
 ## Install / 安装
 
-1. Exit the game. Double-click `AzurLua-0.2.18-Setup.exe`, or extract the ZIP and run `Install.cmd`.
+1. Exit the game. Double-click `AzurLua-0.2.19-Setup.exe`, or extract the ZIP and run `Install.cmd`.
 2. Select the actual game client EXE. The default name is `AzurPromilia.exe`; other names are accepted. `GameAssembly.dll` must be beside it.
 3. Open **AzurLua Mod Manager**, import a separately downloaded mod ZIP with **导入 Lua 模组**, and enable it.
 4. Start through the official launcher normally. **打开启动器** opens only the launcher you selected.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -8,6 +8,8 @@ using System.Windows.Forms;
 namespace AzLua {
     public class MainForm : Form {
         readonly Store store;
+        public event EventHandler ManagerHotkeyRequested;
+        internal void SetShellStatus(string text){Report(text);}
         readonly ListView list=new ListView();
         readonly TextBox search=new TextBox(), detail=new TextBox(),game=new TextBox(),launcher=new TextBox();
         readonly Label status=new Label(),session=new Label();
@@ -16,7 +18,7 @@ namespace AzLua {
         readonly HashSet<string> reloads=new HashSet<string>();
         static readonly Color Background=Color.FromArgb(18,24,37),Surface=Color.FromArgb(31,41,59),Ink=Color.FromArgb(230,237,247),Muted=Color.FromArgb(157,175,198);
         public MainForm(Store value) {
-            store=value;Text="AzurLua Mod Manager · 0.2.18";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
+            store=value;Text="AzurLua Mod Manager · 0.2.19";Size=new Size(1120,760);MinimumSize=new Size(960,650);StartPosition=FormStartPosition.CenterScreen;
             BackColor=Background;ForeColor=Ink;Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
             var root=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(22),ColumnCount=1,RowCount=8};Controls.Add(root);
             root.RowStyles.Add(new RowStyle(SizeType.Absolute,54));root.RowStyles.Add(new RowStyle(SizeType.Absolute,86));root.RowStyles.Add(new RowStyle(SizeType.Absolute,42));
@@ -26,13 +28,13 @@ namespace AzLua {
             var paths=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=2};paths.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,120));paths.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));paths.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,88));
             PathRow(paths,0,"游戏 EXE",game,store.Config.Game);PathRow(paths,1,"启动器（选填）",launcher,store.Config.Launcher);root.Controls.Add(paths,0,1);
             var toolbar=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false};PaintBox(search);search.Width=260;search.TextChanged+=(s,e)=>Render();toolbar.Controls.Add(search);
-            toolbar.Controls.Add(Button("获取模组",()=>{using(var catalog=new CatalogForm(new Store(store.Root)))catalog.ShowDialog(this);RefreshMods();}));toolbar.Controls.Add(Button("导入 Lua 模组",Import));toolbar.Controls.Add(Button("刷新",RefreshMods));toolbar.Controls.Add(Button("模组文件夹",()=>Open(store.ModsPath)));toolbar.Controls.Add(Button("运行日志",()=>Open(Path.Combine(store.Root,"logs"))));root.Controls.Add(toolbar,0,2);
+            toolbar.Controls.Add(Button("获取模组",()=>{using(var catalog=new CatalogForm(new Store(store.Root)))catalog.ShowDialog(this);RefreshMods();}));toolbar.Controls.Add(Button("导入 Lua 模组",Import));toolbar.Controls.Add(Button("刷新",RefreshMods));toolbar.Controls.Add(Button("模组文件夹",()=>Open(store.ModsPath)));toolbar.Controls.Add(Button("运行日志",()=>Open(Path.Combine(store.Root,"logs"))));toolbar.Controls.Add(Button("窗口快捷键",()=>{if(ManagerHotkeyRequested!=null)ManagerHotkeyRequested(this,EventArgs.Empty);}));root.Controls.Add(toolbar,0,2);
             list.Dock=DockStyle.Fill;list.View=View.Details;list.CheckBoxes=true;list.FullRowSelect=true;list.MultiSelect=false;list.HideSelection=false;list.BackColor=Surface;list.ForeColor=Ink;list.BorderStyle=BorderStyle.None;
             list.Columns.Add("模组",300);list.Columns.Add("版本",80);list.Columns.Add("运行状态",150);list.Columns.Add("模块 ID",190);list.Columns.Add("依赖",180);
             list.ItemCheck+=Toggle;list.SelectedIndexChanged+=(s,e)=>ShowDetail();root.Controls.Add(list,0,3);
             PaintBox(detail);detail.Dock=DockStyle.Fill;detail.Multiline=true;detail.ReadOnly=true;detail.ScrollBars=ScrollBars.Vertical;detail.Margin=new Padding(0,12,0,8);root.Controls.Add(detail,0,4);
             var actions=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false};actions.Controls.Add(Button("模组配置",Configure));actions.Controls.Add(Button("重载选中模组",Reload));
-            actions.Controls.Add(Button("启动前自检",()=>{SavePaths();Report(store.Check());}));var launch=Button("打开启动器",()=>{if(!File.Exists(launcher.Text.Trim())){using(var picker=new OpenFileDialog{Title="选择启动器 EXE",Filter="启动器|*.exe",CheckFileExists=true}){if(picker.ShowDialog(this)!=DialogResult.OK)return;launcher.Text=picker.FileName;}}SavePaths();store.Launch();Report("已打开启动器；请从启动器进入游戏。");});launch.BackColor=Color.FromArgb(60,104,192);actions.Controls.Add(launch);actions.Controls.Add(Button("接入启动器",()=>{SavePaths();Process.Start(new ProcessStartInfo(Path.Combine(store.Root,"AzurLuaLauncherSetup.exe"),"--configure "+Store.QuoteArgument(store.Root)){UseShellExecute=true,WorkingDirectory=store.Root});}));actions.Controls.Add(Button("卸载 AzurLua",()=>{string exe=Path.Combine(store.Root,"Uninstall.exe");if(!File.Exists(exe))throw new Exception("请先使用新版安装包更新，以添加卸载入口。");Process.Start(new ProcessStartInfo(exe){UseShellExecute=true,WorkingDirectory=store.Root});Close();}));root.Controls.Add(actions,0,5);
+            actions.Controls.Add(Button("启动前自检",()=>{SavePaths();Report(store.Check());}));var launch=Button("打开启动器",()=>{if(!File.Exists(launcher.Text.Trim())){using(var picker=new OpenFileDialog{Title="选择启动器 EXE",Filter="启动器|*.exe",CheckFileExists=true}){if(picker.ShowDialog(this)!=DialogResult.OK)return;launcher.Text=picker.FileName;}}SavePaths();store.Launch();Report("已打开启动器；请从启动器进入游戏。");});launch.BackColor=Color.FromArgb(60,104,192);actions.Controls.Add(launch);actions.Controls.Add(Button("接入启动器",()=>{SavePaths();Process.Start(new ProcessStartInfo(Path.Combine(store.Root,"AzurLuaLauncherSetup.exe"),"--configure "+Store.QuoteArgument(store.Root)){UseShellExecute=true,WorkingDirectory=store.Root});}));actions.Controls.Add(Button("卸载 AzurLua",()=>{string exe=Path.Combine(store.Root,"Uninstall.exe");if(!File.Exists(exe))throw new Exception("请先使用新版安装包更新，以添加卸载入口。");Process.Start(new ProcessStartInfo(exe){UseShellExecute=true,WorkingDirectory=store.Root});Application.Exit();}));root.Controls.Add(actions,0,5);
             session.Dock=DockStyle.Fill;session.ForeColor=Muted;status.Dock=DockStyle.Fill;status.AutoEllipsis=true;root.Controls.Add(session,0,6);root.Controls.Add(status,0,7);
             timer.Interval=1000;timer.Tick+=(s,e)=>UpdateLive();timer.Start();Shown+=(s,e)=>{RefreshMods();if(list.Items.Count>0)list.Items[0].Selected=true;search.Focus();};FormClosed+=(s,e)=>timer.Dispose();
         }
@@ -86,7 +88,7 @@ namespace AzLua {
             FormClosed+=(s,e)=>{wait.Stop();wait.Dispose();};wait.Start();Report("正在等待停止回执，再重新读取脚本。");
         }
         void Configure(){ConfigureMod(Selected());}
-        public void ConfigureMod(Mod mod){if(mod.Id=="vehicle.local"){using(var vehicle=new VehicleForm(store,mod))vehicle.ShowDialog(this);return;}if(mod.Id=="camera.firstperson"){using(var camera=new FirstPersonForm(store,mod))camera.ShowDialog(this);return;}if(mod.Id=="uid.display"){using(var uid=new UidForm(store,mod))uid.ShowDialog(this);return;}if(mod.Id=="trial.party"){using(var trial=new TrialForm(store,mod))trial.ShowDialog(this);return;}if(mod.Id=="wardrobe.local"){using(var wardrobe=new WardrobeForm(store,mod))wardrobe.ShowDialog(this);return;}using(var dialog=new Form{Text=mod.Name+" · 配置",Size=new Size(660,460),StartPosition=FormStartPosition.CenterParent,Font=Font}){
+        public void ConfigureMod(Mod mod){var declared=ModUi.Load(mod);if(declared!=null){using(var dialog=new ModUiForm(store,mod,declared))dialog.ShowDialog(this);return;}if(mod.Id=="vehicle.local"){using(var vehicle=new VehicleForm(store,mod))vehicle.ShowDialog(this);return;}if(mod.Id=="camera.firstperson"){using(var camera=new FirstPersonForm(store,mod))camera.ShowDialog(this);return;}if(mod.Id=="uid.display"){using(var uid=new UidForm(store,mod))uid.ShowDialog(this);return;}if(mod.Id=="trial.party"){using(var trial=new TrialForm(store,mod))trial.ShowDialog(this);return;}if(mod.Id=="wardrobe.local"){using(var wardrobe=new WardrobeForm(store,mod))wardrobe.ShowDialog(this);return;}using(var dialog=new Form{Text=mod.Name+" · 配置",Size=new Size(660,460),StartPosition=FormStartPosition.CenterParent,Font=Font}){
             var grid=new DataGridView{Dock=DockStyle.Fill,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,AllowUserToAddRows=true};grid.Columns.Add("key","配置键");grid.Columns.Add("value","值");foreach(var p in store.ReadOptions(mod))grid.Rows.Add(p.Key,p.Value);
             var save=new Button{Text="保存配置",Dock=DockStyle.Bottom,Height=40};save.Click+=(s,e)=>Guard(()=>{var values=new Dictionary<string,string>();foreach(DataGridViewRow row in grid.Rows){if(row.IsNewRow)continue;string key=Convert.ToString(row.Cells[0].Value).Trim();if(key.Length==0)continue;values.Add(key,Convert.ToString(row.Cells[1].Value));}store.SaveOptions(mod,values);dialog.DialogResult=DialogResult.OK;dialog.Close();Report("配置已保存；模块在下次配置检查时读取。");});dialog.Controls.Add(grid);dialog.Controls.Add(save);dialog.ShowDialog(this);
         }}
@@ -260,6 +262,6 @@ namespace AzLua {
         void RefreshState(){try{var live=store.LiveStatus();var receipt=live==null||live.mods==null?null:live.mods.FirstOrDefault(x=>x.id==mod.Id);state.Text=receipt==null?"请在主窗口启用 UID 与玩家名称模组。":receipt.message;}catch(Exception error){state.Text=error.Message;}}
     }
     static class Program {
-        [STAThread]static void Main(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);try{Application.Run(new MainForm(new Store(AppDomain.CurrentDomain.BaseDirectory)));}catch(Exception e){MessageBox.Show(e.ToString(),"AzurLua Mod Manager - Startup Error");}}
+        [STAThread]static void Main(string[] args){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);try{ManagerShell.Run(new Store(AppDomain.CurrentDomain.BaseDirectory),args.Contains("--tray"),args.Contains("--handoff"));}catch(Exception e){if(!args.Contains("--tray"))MessageBox.Show(e.ToString(),"AzurLua Mod Manager - Startup Error");}}
     }
 }

@@ -1,7 +1,7 @@
 """Prepare loader and per-mod GitHub repositories locally; never publish."""
 import argparse,configparser,hashlib,json,pathlib,shutil,uuid,zipfile
 p=pathlib.Path(__file__).resolve().parents[1]
-a=argparse.ArgumentParser();a.add_argument('--version',default='0.2.18');a.add_argument('--mods-root',type=pathlib.Path);a.add_argument('--output-directory',type=pathlib.Path);a.add_argument('--mods-output-directory',type=pathlib.Path);args=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('--version',default='0.2.19');a.add_argument('--mods-root',type=pathlib.Path);a.add_argument('--output-directory',type=pathlib.Path);a.add_argument('--mods-output-directory',type=pathlib.Path);args=a.parse_args()
 version=args.version;out=(args.output_directory or p/'release'/('GitHub-v'+version)).resolve();modout=(args.mods_output_directory or p/'release'/'IndependentMods').resolve()
 stage=p/'build'/('github-v'+version+'-'+uuid.uuid4().hex);loader=stage/'AzurLua';loader.mkdir(parents=True)
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -22,7 +22,7 @@ for name in ['native','runtime','manager','launcher','catalog','proxy','installe
   if f.is_symlink():raise RuntimeError('Linked source '+str(f))
   dest=loader/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
 assert not(loader/'mods').exists()
-(loader/'docs/MODS.md').write_text('# Optional mods\n\nEach mod is maintained in its own repository by **horizon8964**. No mod source or implementation is included in the AzurLua repository or installer.\n\n| Repository | Function |\n|---|---|\n| AzurLua-TrialParty | Three-slot local character/loadout selection |\n| AzurLua-FirstPerson | First-person camera; default F7 |\n| AzurLua-NoFade | Close-angle character visibility |\n| AzurLua-Wardrobe | Local outfit display |\n| AzurLua-UID | Local UID/name display |\n| AzurLua-Vehicles | Local vehicle selection and T dismount |\n| AzurLua-Jenga | Manual placement success |\n\nDownload the desired ZIP from the corresponding repository and use **导入 Lua 模组** in the EXE manager. Imports start disabled; upgrades preserve existing mods and settings.\n',encoding='utf8')
+shutil.copy2(p/'docs/MODS.md',loader/'docs/MODS.md')
 
 def archive(folder,destination):
  if destination.exists():raise RuntimeError('Refusing to overwrite '+str(destination))
@@ -48,7 +48,7 @@ if mods.exists():
   target=stage/repo;(target/'mod').mkdir(parents=True);assets=modout/(repo+'-v'+ver);assets.mkdir(parents=True,exist_ok=True)
   for f in sorted(folder.rglob('*')):
    if not f.is_file():continue
-   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE':raise RuntimeError('Unexpected module payload '+str(f))
+   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE'and f.relative_to(folder).as_posix()!='config.ui.json':raise RuntimeError('Unexpected module payload '+str(f))
    dest=target/'mod'/f.relative_to(folder);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
   shutil.copy2(p/'LICENSE',target/'LICENSE');shutil.copy2(p/'LICENSE',target/'mod/LICENSE');shutil.copy2(p/'.gitignore',target/'.gitignore')
   (target/'tests').mkdir();(target/'tools').mkdir()
@@ -77,11 +77,11 @@ if dest.exists():raise RuntimeError('Refusing to overwrite '+name)
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
  for f in sorted(folder.rglob('*')):
   if f.is_file():
-   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE':raise RuntimeError('Unexpected payload '+str(f))
+   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE'and f.relative_to(folder).as_posix()!='config.ui.json':raise RuntimeError('Unexpected payload '+str(f))
    z.write(f,mid+'/'+f.relative_to(folder).as_posix())
 (out/'SHA256SUMS.txt').write_text(hashlib.sha256(dest.read_bytes()).hexdigest()+'  '+name+'\\n',encoding='ascii')
 ''',encoding='utf8')
-  (target/'README.md').write_text('# '+repo+'\n\n**'+title+'** · '+mid+' **'+ver+'**\n\nAuthor: **horizon8964** · [MIT](LICENSE) · Windows x64\n\nThis repository contains only this optional mod. The loader and EXE manager are maintained separately in **AzurLua**.\n\n## 安装 / Install\n\n1. 先安装独立仓库 AzurLua 的 EXE 加载器（推荐 0.2.18，运行时脚本需 0.2.12+）。\n2. 从本仓库 Releases 下载 `'+mid+'-'+ver+'.zip`。\n3. 在管理器点击 **导入 Lua 模组**，选择 ZIP 后勾选启用；导入默认关闭。\n4. 正常启动游戏进入大世界，在管理器打开此模组配置。\n\n## 使用\n\n'+usage+'\n\n## Tests and packaging\n\nBuild the separate AzurLua source, then run:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\test.ps1 -LoaderRoot ..\\AzurLua\npython tools/package.py --output release\n```\n\nThe test fixture/runtime are supplied by the loader tree; module source is only under `mod/`. Packaging creates one ZIP that the manager can import and refuses to overwrite an existing archive.\n\n## Compatibility\n\nCurrently tested on the Chinese client. Other clients and game versions require runtime/API validation. No game models, textures, executables, personal configuration or runtime logs are included.\n',encoding='utf8')
+  (target/'README.md').write_text('# '+repo+'\n\n**'+title+'** · '+mid+' **'+ver+'**\n\nAuthor: **horizon8964** · [MIT](LICENSE) · Windows x64\n\nThis repository contains only this optional mod. The loader and EXE manager are maintained separately in **AzurLua**.\n\n## 安装 / Install\n\n1. 先安装独立仓库 AzurLua 的 EXE 加载器（推荐 0.2.19，运行时脚本需 0.2.12+）。\n2. 从本仓库 Releases 下载 `'+mid+'-'+ver+'.zip`。\n3. 在管理器点击 **导入 Lua 模组**，选择 ZIP 后勾选启用；导入默认关闭。\n4. 正常启动游戏进入大世界，在管理器打开此模组配置。\n\n## 使用\n\n'+usage+'\n\n## Tests and packaging\n\nBuild the separate AzurLua source, then run:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\test.ps1 -LoaderRoot ..\\AzurLua\npython tools/package.py --output release\n```\n\nThe test fixture/runtime are supplied by the loader tree; module source is only under `mod/`. Packaging creates one ZIP that the manager can import and refuses to overwrite an existing archive.\n\n## Compatibility\n\nCurrently tested on the Chinese client. Other clients and game versions require runtime/API validation. No game models, textures, executables, personal configuration or runtime logs are included.\n',encoding='utf8')
   (target/'RELEASE-NOTES.md').write_text('# '+repo+' '+ver+'\n\n'+usage+'\n\nDownload `'+mid+'-'+ver+'.zip`, then import it in AzurLua Mod Manager. This release contains only this mod. Author: horizon8964; MIT.\n',encoding='utf8')
   # ZIP root uses the module ID even though its repository stores source under mod/.
   zpath=assets/(mid+'-'+ver+'.zip')

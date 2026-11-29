@@ -32,16 +32,16 @@
     {
       "id": "camera.nofade",
       "name": "角色反虚化",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "horizon8964",
-      "description": "关闭俯视及靠近镜头时的自机虚化。",
+      "description": "关闭自机及宿舍人物的镜头虚化，保留物理碰撞，退出宿舍恢复 NPC 遮挡。",
       "tags": [
         "相机",
         "显示"
       ],
       "repository": "AzurLua-NoFade",
-      "url": "https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.1/camera.nofade-0.1.1.zip",
-      "sha256": "b37a5f11889a9eaaa893588d2ddeb533e5144d16e1049a8171c8b9f53382bcf7"
+      "url": "https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.2/camera.nofade-0.1.2.zip",
+      "sha256": "1066aae901148594c86ff55a5e3e4e30e4e699ad47029ca30b838cba9d84773c"
     },
     {
       "id": "wardrobe.local",
@@ -112,6 +112,17 @@
       "repository": "AzurLua-Dorm",
       "url": "https://github.com/horizon8964/AzurLua-Dorm/releases/download/v0.1.4/dorm.local-0.1.4.zip",
       "sha256": "d1e88f289ea377aaa7e2a5ea25c060ce30afe1800ecf946e64bd7f248f8d54cf"
+    },
+    {
+      "id": "parts.hide",
+      "name": "部件显隐",
+      "version": "0.8.4",
+      "author": "horizon8964 / AzurLua PartsHide contributors",
+      "description": "F10 通用部件编辑；角色装扮预设、自动记忆、黑色背景、冻结角色与自由相机。需要管理器 0.2.19+。",
+      "tags": ["角色", "编辑", "显隐", "预设"],
+      "repository": "AzurLua-PartsHide",
+      "url": "https://github.com/horizon8964/AzurLua-PartsHide/releases/download/v0.8.4/parts.hide-0.8.4.zip",
+      "sha256": "82116f4bd6b0217ba341af8b32127e017276968d87c30a0466d3b629ee351267"
     }
   ]
 }

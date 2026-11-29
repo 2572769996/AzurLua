@@ -1,6 +1,10 @@
 ﻿# Validation and limits
 
-Version 0.2.18 · horizon8964 · 2026-11-28
+Version 0.2.19 · horizon8964 · 2026-11-29
+
+Online update fixtures cover version ordering, hashes, paths, IDs, dependencies, configuration and preset retention, switch preservation, concurrent edits, file rollback, stop timeouts, disconnected/restarted game sessions, dependent stop/resume ordering and legacy defaults. Catalog UI and launcher DOM fixtures exercise updates. Updates require a connected runtime or a stopped game. Old files remain in backups; a script that fails after startup is not automatically rolled back.
+
+Manager window fixtures cover default Insert, hidden tray startup, activation, window reuse, close-to-tray, key conflicts, custom chords, disabled shortcuts and persistence.
 
 Vehicle UI coverage includes catalog schema/local-resource validation, saved selection, atomic command rejection, native runtime receipts, and ready/creating/active/loading states. The separate vehicle mod was tested interactively for ground and flight models, movement, T dismount and restoration; this does not establish compatibility with every vehicle, region or game update. The native loader/runtime are unchanged.
 
@@ -25,3 +29,5 @@ Automatic first-install coverage includes versioned adjacent discovery, no-selec
 Online catalog coverage: seven real anonymous public GitHub downloads with pinned SHA-256, catalog/schema/URL constraints, manifest identity/version checks, malicious archive and overwrite rejection, offline metadata fallback, native HTML gallery interactions, standalone WinForms background download behavior, and the real bridge RPC. All imported fixture modules remained disabled.
 
 0.2.18 adds trusted padding/edge pointer coverage and actual Electron native-region diagnosis. The overlapping official header drag rectangle is excluded while the drawer is open; an uncovered strip retains dragging. The user confirmed the final behavior. Checkbox disabled recovery, both toggle directions and stale state reads are covered by the DOM fixture. Temporary native probes and event logging were stopped and excluded from public artifacts.
+
+0.2.19 adds generic third-party descriptor tests: discovery and priority over legacy forms, six control types, actual form editing/key capture, invariant atomic saving, unknown-key preservation, action revision/no-replay behavior, restore without pending edits, generic/legacy hotkey conflicts, corrupted saved values and malformed descriptors. The downloader accepts a validated descriptor and rejects invalid, misplaced or oversized ones before import. The supplied PartsHide source was read as data; its Lua and EXE were not executed. Its separate adapter covers twenty switches and four obsolete aliases. No game-side PartsHide behavior is claimed.

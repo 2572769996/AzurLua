@@ -13,13 +13,13 @@
 
 **Lua mod loader and EXE manager for Azur Promilia, with an optional online mod catalog.**
 
-Author: **horizon8964** · Version **0.2.18** · Windows x64 · [MIT](LICENSE)
+Author: **horizon8964** · Version **0.2.19** · Windows x64 · [MIT](LICENSE)
 
 The **AzurLua repository and installer contain no mods**. Mod sources and ZIP releases belong in each mod’s separate repository. Install optional mods separately as ZIP files. The manager remains a standalone Windows EXE and supports enabling, disabling, importing, configuring and safely reloading Lua modules.
 
 ## 安装 / Install
 
-1. Exit the game and run `AzurLua-0.2.18-Setup.exe`.
+1. Exit the game and run `AzurLua-0.2.19-Setup.exe`.
 2. Select the actual game client EXE. The picker defaults to **AzurPromilia.exe**; other names are accepted. `GameAssembly.dll` must be beside the selected EXE.
 3. Open **AzurLua Mod Manager**. A fresh installation has an empty mod list.
 4. Download the desired standalone mod ZIP, click **导入 Lua 模组**, then enable it. Imported mods start disabled.
@@ -27,25 +27,33 @@ The **AzurLua repository and installer contain no mods**. Mod sources and ZIP re
 
 退出游戏，双击安装包并选择游戏客户端 EXE 即可安装。安装器不内置 mod；在管理器中导入单独下载的 mod ZIP，再勾选启用。升级会保留已有模组、配置和开关，不会清空现有模组目录。
 
-The ZIP distribution is also available: extract `AzurLua-0.2.18-win-x64.zip` and run `Install.cmd`. Installation requires no downloads or development tools.
+The ZIP distribution is also available: extract `AzurLua-0.2.19-win-x64.zip` and run `Install.cmd`. Installation requires no downloads or development tools.
 
 ## Downloads
 
 | Asset | Contents |
 | --- | --- |
-| `AzurLua-0.2.18-Setup.exe` | Single-file installer: EXE manager, runtime and uninstaller; no mods |
-| `AzurLua-0.2.18-win-x64.zip` | The same loader installation files in ZIP form |
-| `AzurLua-0.2.18-source.zip` | Buildable loader/manager source and usage documentation; no mod source |
+| `AzurLua-0.2.19-Setup.exe` | Single-file installer: EXE manager, runtime and uninstaller; no mods |
+| `AzurLua-0.2.19-win-x64.zip` | The same loader installation files in ZIP form |
+| `AzurLua-0.2.19-source.zip` | Buildable loader/manager source and usage documentation; no mod source |
 | Each mod’s own repository | Optional mod source and independent ZIP releases |
 | `SHA256SUMS.txt` | SHA-256 checksums for release assets |
 
-See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.18.md).
+See [optional mod usage](docs/MODS.md), [validation and compatibility](docs/VALIDATION.md), and [release notes](docs/RELEASE-NOTES-0.2.19.md).
 
 ## 在线获取模组 / Online catalog
 
-Click **获取模组** in the native launcher drawer or the EXE manager. Browse **全部／未安装／已安装**, search names, IDs, tags or authors, open usage instructions, and click **下载**. Downloads come from horizon8964's public independent GitHub releases, require no GitHub login, and are checked against the catalog's SHA-256 and module ID/version before import.
+Click **获取模组** in the native launcher drawer or the EXE manager. Browse **全部／未安装／已安装／可更新**, search names, IDs, tags or authors, open usage instructions, and click **下载** or **更新**. Downloads come from horizon8964's public independent GitHub releases, require no GitHub login, and are checked against the catalog's SHA-256 and module ID/version before import.
 
-Imported downloads start **disabled**. Existing installed modules and their settings are preserved; the download browser does not overwrite them. The loader ships only a small metadata index, with no bundled mod scripts. Opening **获取模组** or pressing **刷新** updates the online index. If unavailable, the cached/bundled index and manual ZIP import remain usable. Downloading an uncached ZIP requires network access.
+Imported downloads start **disabled**. Installed older versions show **更新**. Updates stop the module and its enabled dependents in order, wait for runtime receipts, back up the old files, replace them, and restore switches. Configuration and presets are preserved. Failed file replacement restores the previous files; stop timeouts leave them untouched. Backups remain under `backups/mod-updates`. Exit the game first if its runtime is disconnected. The loader ships only metadata, with no bundled mod scripts. Opening **获取模组** or pressing **刷新** updates the index. Cached/bundled metadata and manual ZIP import remain available offline.
+
+## 管理器窗口快捷键
+
+默认按 **Insert（Ins）** 打开或恢复管理器。可在工具栏或托盘菜单的 **窗口快捷键** 中自定义按键及 Ctrl、Alt、Shift 组合，也可关闭。快捷键冲突时保留原设置，配置会保存到下次启动。
+
+关闭窗口后管理器留在系统托盘；托盘右键可打开窗口、修改快捷键或退出。启动器加载模组面板时会启动后台管理器。托盘退出后快捷键停止，重新打开管理器或启动器后恢复。
+
+唤起的窗口置顶显示。游戏以管理员权限运行时，管理器会请求匹配权限，避免窗口被游戏遮住；Windows 权限提示可取消。
 
 ## 模组下载与使用说明 / Mods
 
@@ -57,12 +65,13 @@ Download a mod ZIP below, import it with **导入 Lua 模组**, and enable it. E
 | --- | --- | --- | --- |
 | 试用编队（默认 F8） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-TrialParty) | [最新 Release](https://github.com/horizon8964/AzurLua-TrialParty/releases/latest) | [v0.3.4 ZIP](https://github.com/horizon8964/AzurLua-TrialParty/releases/download/v0.3.4/trial.party-0.3.4.zip) |
 | 第一人称（默认 F7） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-FirstPerson) | [最新 Release](https://github.com/horizon8964/AzurLua-FirstPerson/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.0/camera.firstperson-0.1.0.zip) |
-| 角色反虚化 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-NoFade) | [最新 Release](https://github.com/horizon8964/AzurLua-NoFade/releases/latest) | [v0.1.1 ZIP](https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.1/camera.nofade-0.1.1.zip) |
+| 角色反虚化 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-NoFade) | [最新 Release](https://github.com/horizon8964/AzurLua-NoFade/releases/latest) | [v0.1.2 ZIP](https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.2/camera.nofade-0.1.2.zip) |
 | 本地皮肤装扮 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Wardrobe) | [最新 Release](https://github.com/horizon8964/AzurLua-Wardrobe/releases/latest) | [v0.1.2 ZIP](https://github.com/horizon8964/AzurLua-Wardrobe/releases/download/v0.1.2/wardrobe.local-0.1.2.zip) |
 | UID／玩家名称 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-UID) | [最新 Release](https://github.com/horizon8964/AzurLua-UID/releases/latest) | [v0.2.1 ZIP](https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.1/uid.display-0.2.1.zip) |
 | 载具本地试用（T 下车） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Vehicles) | [最新 Release](https://github.com/horizon8964/AzurLua-Vehicles/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Vehicles/releases/download/v0.1.0/vehicle.local-0.1.0.zip) |
 | 搭建必定成功（鼠标操作） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Jenga) | [最新 Release](https://github.com/horizon8964/AzurLua-Jenga/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Jenga/releases/download/v0.1.0/puzzle.jenga-0.1.0.zip) |
 | 宿舍角色与专属内景 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Dorm) | [最新 Release](https://github.com/horizon8964/AzurLua-Dorm/releases/latest) | [v0.1.4 ZIP](https://github.com/horizon8964/AzurLua-Dorm/releases/download/v0.1.4/dorm.local-0.1.4.zip) |
+| 部件显隐（默认 F10） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-PartsHide) | [最新 Release](https://github.com/horizon8964/AzurLua-PartsHide/releases/latest) | [v0.8.4 ZIP](https://github.com/horizon8964/AzurLua-PartsHide/releases/download/v0.8.4/parts.hide-0.8.4.zip) |
 
 载具选择界面需要 AzurLua **0.2.18+**。载具、搭建和皮肤模组分别下载，本体安装包仍不内置任何 mod。
 
@@ -84,6 +93,10 @@ Exit the game, then use **卸载 AzurLua** in the manager or run the installed `
 
 Windows x64, Windows PowerShell 5.1 and .NET Framework 4.x are required. The runtime and optional mods have been tested on the Chinese client. The installer accepts regional EXE names and paths, but international client runtime compatibility has not been independently verified. This build's XInput forwarders target the Windows directory recorded in `release.json`.
 
+## 第三方模组配置接口 / Configuration API
+
+AzurLua 0.2.19+ 自动读取模组自带的 `config.ui.json`，生成开关、数值、文本、选项、快捷键和操作按钮。无需在管理器注册模组 ID，旧模组保持原配置方式。作者文档与示例：[Mod configuration UI](docs/MOD-CONFIG-UI.md)。
+
 ## Build from source
 
 Install Visual Studio C++ x64 build tools with a Windows SDK and Python 3. Everything else is included in the source tree; the build does not download dependencies.
@@ -91,8 +104,8 @@ Install Visual Studio C++ x64 build tools with a Windows SDK and Python 3. Every
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 powershell -ExecutionPolicy Bypass -File .\proxy\tests\run.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\package-release.ps1 -Version 0.2.18
-python .\tools\prepare-github.py --version 0.2.18
+powershell -ExecutionPolicy Bypass -File .\tools\package-release.ps1 -Version 0.2.19
+python .\tools\prepare-github.py --version 0.2.19
 ```
 
 The first command builds the native runtime, XInput proxy, manager EXE and regression tests. Packaging uses an explicit loader-only file list; mod sources are kept in the separate individual mod repositories. `prepare-github.py` prepares a loader source archive and one separate source/release tree per mod. It does not upload anything. Existing release files are protected from accidental overwrite.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -15,6 +15,8 @@ namespace AzLua {
         public string Launcher = "";
         public string RuntimeLibrary = "AzurLuaHost.dll";
         public Dictionary<string, bool> Enabled = new Dictionary<string, bool>();
+        public TrialHotkey ManagerHotkey = new TrialHotkey{key=45};
+        public bool ManagerHotkeyEnabled = true;
     }
     public class Mod {
         public string Id, Name, Version, Description, Entry, Directory;
@@ -96,11 +98,33 @@ namespace AzLua {
             finally { if(File.Exists(temp))File.Delete(temp); }
         }
         public void Save() {
-            Write(Path.Combine(Root,"settings.json"),Json.Serialize(Config),new UTF8Encoding(false));
+            using(LockModChanges())SaveUnlocked();
+        }
+        internal IDisposable LockModChanges() {
+            try{return new FileStream(Local(Root,".mod-update.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
+            catch(IOException){throw new Exception("模组正在更新或保存，请稍候重试。");}
+        }
+        internal void SaveConfigurationOnly(){Write(Path.Combine(Root,"settings.json"),Json.Serialize(Config),new UTF8Encoding(false));}
+        void SaveUnlocked() {
+            SaveConfigurationOnly();
             var ini=new StringBuilder("[mods]\r\n");
             foreach(var entry in Config.Enabled.OrderBy(x=>x.Key))ini.Append(entry.Key+"="+(entry.Value?"1":"0")+"\r\n");
             string path=Path.Combine(Root,"enabled.ini");Write(path,ini.ToString(),Encoding.Unicode);
             WritePrivateProfileString(null,null,null,path);
+        }
+        internal string Requested(string id) {
+            if(!Id(id))throw new Exception("无效模组 ID。");
+            const string missing="__AZURLUA_MISSING__";var text=new StringBuilder(64);
+            GetPrivateProfileString("mods",id,missing,text,(uint)text.Capacity,Path.Combine(Root,"enabled.ini"));
+            return text.ToString()==missing?null:text.ToString();
+        }
+        internal void Request(string id,string value) {
+            if(!Id(id)||(value!=null&&value!="0"&&value!="1"))throw new Exception("无效模组启用请求。");
+            if(!WritePrivateProfileString("mods",id,value,Path.Combine(Root,"enabled.ini")))throw new IOException("无法写入模组启用状态。");
+        }
+        internal bool GameRunning() {
+            string name=Path.GetFileNameWithoutExtension(Config.Game??"");if(String.IsNullOrWhiteSpace(name))return false;
+            var processes=Process.GetProcessesByName(name);try{return processes.Length>0;}finally{foreach(var process in processes)process.Dispose();}
         }
         static bool Id(string id) { return !String.IsNullOrEmpty(id)&&Regex.IsMatch(id,@"^[a-z0-9][a-z0-9._-]{0,95}$")&&id!="."&&id!=".."; }
         static void NoLinks(string path) { if((File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new Exception("不支持链接路径："+path); }
@@ -156,9 +180,9 @@ namespace AzLua {
             foreach(string id in active.Keys.OrderBy(x=>x))visit(id);return result;
         }
         public void SetEnabled(Mod mod,bool enabled,IEnumerable<Mod> all) {
-            bool previous=mod.Enabled;mod.Enabled=enabled;
+            bool previous=mod.Enabled,priorValue;bool hadValue=Config.Enabled.TryGetValue(mod.Id,out priorValue);mod.Enabled=enabled;
             try { Order(all);Config.Enabled[mod.Id]=enabled;Save(); }
-            catch { mod.Enabled=previous;throw; }
+            catch { mod.Enabled=previous;if(hadValue)Config.Enabled[mod.Id]=priorValue;else Config.Enabled.Remove(mod.Id);throw; }
         }
         public Mod Import(string zipFile) {
             string stage=Path.Combine(Root,".import-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(stage);

@@ -1,5 +1,7 @@
 ﻿# Lua module API
 
+Mods can supply their own configuration page on AzurLua 0.2.19+. See the [configuration UI API](MOD-CONFIG-UI.md) for controls, actions and packaging.
+
 A module ZIP must contain exactly one `mod.ini` and its Lua files. The manager validates paths and imports the module disabled. Duplicate module IDs are rejected.
 
 ```ini
