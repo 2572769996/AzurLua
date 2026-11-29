@@ -62,6 +62,7 @@ Download a mod ZIP below, import it with **导入 Lua 模组**, and enable it. E
 | UID／玩家名称 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-UID) | [最新 Release](https://github.com/horizon8964/AzurLua-UID/releases/latest) | [v0.2.1 ZIP](https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.1/uid.display-0.2.1.zip) |
 | 载具本地试用（T 下车） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Vehicles) | [最新 Release](https://github.com/horizon8964/AzurLua-Vehicles/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Vehicles/releases/download/v0.1.0/vehicle.local-0.1.0.zip) |
 | 搭建必定成功（鼠标操作） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Jenga) | [最新 Release](https://github.com/horizon8964/AzurLua-Jenga/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Jenga/releases/download/v0.1.0/puzzle.jenga-0.1.0.zip) |
+| 宿舍角色与专属内景 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Dorm) | [最新 Release](https://github.com/horizon8964/AzurLua-Dorm/releases/latest) | [v0.1.4 ZIP](https://github.com/horizon8964/AzurLua-Dorm/releases/download/v0.1.4/dorm.local-0.1.4.zip) |
 
 载具选择界面需要 AzurLua **0.2.18+**。载具、搭建和皮肤模组分别下载，本体安装包仍不内置任何 mod。
 

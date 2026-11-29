@@ -97,6 +97,21 @@
       "repository": "AzurLua-Jenga",
       "url": "https://github.com/horizon8964/AzurLua-Jenga/releases/download/v0.1.0/puzzle.jenga-0.1.0.zip",
       "sha256": "21755d9e54e73f1ed6d5d49abb503523d094f10e50a427e070647969ef935e3d"
+    },
+    {
+      "id": "dorm.local",
+      "name": "宿舍角色与专属内景",
+      "version": "0.1.4",
+      "author": "horizon8964",
+      "description": "本地宿舍入住与角色风格记忆；实际加载专属内景，支持原生视角和移动。米砂、小玉、佩佩已实测。",
+      "tags": [
+        "宿舍",
+        "角色",
+        "内景"
+      ],
+      "repository": "AzurLua-Dorm",
+      "url": "https://github.com/horizon8964/AzurLua-Dorm/releases/download/v0.1.4/dorm.local-0.1.4.zip",
+      "sha256": "d1e88f289ea377aaa7e2a5ea25c060ce30afe1800ecf946e64bd7f248f8d54cf"
     }
   ]
 }
