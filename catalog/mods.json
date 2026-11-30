@@ -18,16 +18,17 @@
     {
       "id": "camera.firstperson",
       "name": "第一人称",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "author": "horizon8964",
-      "description": "默认 F7 切换第一／第三人称，保留身体并隐藏头部和头发。",
+      "description": "F7 切换视角、F9 显示／隐藏 HUD，支持独立自定义快捷键和可选自动隐藏。需要管理器 0.2.19+。",
       "tags": [
         "视角",
-        "相机"
+        "相机",
+        "HUD"
       ],
       "repository": "AzurLua-FirstPerson",
-      "url": "https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.0/camera.firstperson-0.1.0.zip",
-      "sha256": "0e92d2f423cd3d880c91fb4d5ea9cd363c8c7e1d3de81850408b0901c71b8ed5"
+      "url": "https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.2/camera.firstperson-0.1.2.zip",
+      "sha256": "33c9e6f96579b48bdf9564e2a9e8fe7c05d6cb6d475b01b68770003110e9158b"
     },
     {
       "id": "camera.nofade",
@@ -60,16 +61,17 @@
     {
       "id": "uid.display",
       "name": "UID 与玩家名称",
-      "version": "0.2.1",
+      "version": "0.2.4",
       "author": "horizon8964",
-      "description": "隐藏或自定义本地 UID、玩家名称，覆盖个人信息与拍照。",
+      "description": "隐藏或自定义 UID／名称；按界面变化缓存控件，减少全量扫描、掉帧与卡顿。",
       "tags": [
         "界面",
-        "隐私"
+        "隐私",
+        "性能"
       ],
       "repository": "AzurLua-UID",
-      "url": "https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.1/uid.display-0.2.1.zip",
-      "sha256": "5fe9491bfd47aed5da5ce0e799c2f3c8e55329d5c528e1dbf208aca55d83e0cf"
+      "url": "https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.4/uid.display-0.2.4.zip",
+      "sha256": "5ed0eadfe7e017aae39d0c146df5e0fcb94a41601e7246e55d45dc7d1cde3d7c"
     },
     {
       "id": "vehicle.local",
@@ -119,7 +121,12 @@
       "version": "0.8.4",
       "author": "horizon8964 / AzurLua PartsHide contributors",
       "description": "F10 通用部件编辑；角色装扮预设、自动记忆、黑色背景、冻结角色与自由相机。需要管理器 0.2.19+。",
-      "tags": ["角色", "编辑", "显隐", "预设"],
+      "tags": [
+        "角色",
+        "编辑",
+        "显隐",
+        "预设"
+      ],
       "repository": "AzurLua-PartsHide",
       "url": "https://github.com/horizon8964/AzurLua-PartsHide/releases/download/v0.8.4/parts.hide-0.8.4.zip",
       "sha256": "82116f4bd6b0217ba341af8b32127e017276968d87c30a0466d3b629ee351267"

@@ -23,3 +23,11 @@ Download the desired ZIP from the corresponding repository and use **导入 Lua 
 All module source and ZIP payloads remain in their own repositories. The loader installer has an empty mod directory on fresh installation.
 
 AzurLua 0.2.19+ provides online updates under **获取模组 → 可更新**, preserving switches, settings and presets. NoFade 0.1.2 also prevents dorm characters fading at close camera positions. Previous module files remain in `backups/mod-updates` after updates.
+
+
+## 2026-11-30 module updates
+
+- [FirstPerson 0.1.2](https://github.com/horizon8964/AzurLua-FirstPerson/releases/tag/v0.1.2): F7 camera and F9 HUD toggle, separate custom shortcuts, optional first-person automatic HUD hiding. Requires manager 0.2.19+ for its configuration UI. Disable the old standalone hud.hide before updating.
+- [UID 0.2.4](https://github.com/horizon8964/AzurLua-UID/releases/tag/v0.2.4): cached UID/name maintenance, page-event discovery and UI group adaptation reduce repeated full-tree scans; existing preferences remain intact.
+
+Open **获取模组 → 可更新**, refresh, and update the desired modules. The loader remains 0.2.19 and its installer contains no modules.

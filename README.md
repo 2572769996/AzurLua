@@ -64,14 +64,16 @@ Download a mod ZIP below, import it with **导入 Lua 模组**, and enable it. E
 | 模组 | 仓库与使用说明 | 最新 Release | 当前 ZIP 下载 |
 | --- | --- | --- | --- |
 | 试用编队（默认 F8） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-TrialParty) | [最新 Release](https://github.com/horizon8964/AzurLua-TrialParty/releases/latest) | [v0.3.4 ZIP](https://github.com/horizon8964/AzurLua-TrialParty/releases/download/v0.3.4/trial.party-0.3.4.zip) |
-| 第一人称（默认 F7） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-FirstPerson) | [最新 Release](https://github.com/horizon8964/AzurLua-FirstPerson/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.0/camera.firstperson-0.1.0.zip) |
+| 第一人称／HUD（F7／F9） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-FirstPerson) | [最新 Release](https://github.com/horizon8964/AzurLua-FirstPerson/releases/latest) | [v0.1.2 ZIP](https://github.com/horizon8964/AzurLua-FirstPerson/releases/download/v0.1.2/camera.firstperson-0.1.2.zip) |
 | 角色反虚化 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-NoFade) | [最新 Release](https://github.com/horizon8964/AzurLua-NoFade/releases/latest) | [v0.1.2 ZIP](https://github.com/horizon8964/AzurLua-NoFade/releases/download/v0.1.2/camera.nofade-0.1.2.zip) |
 | 本地皮肤装扮 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Wardrobe) | [最新 Release](https://github.com/horizon8964/AzurLua-Wardrobe/releases/latest) | [v0.1.2 ZIP](https://github.com/horizon8964/AzurLua-Wardrobe/releases/download/v0.1.2/wardrobe.local-0.1.2.zip) |
-| UID／玩家名称 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-UID) | [最新 Release](https://github.com/horizon8964/AzurLua-UID/releases/latest) | [v0.2.1 ZIP](https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.1/uid.display-0.2.1.zip) |
+| UID／玩家名称 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-UID) | [最新 Release](https://github.com/horizon8964/AzurLua-UID/releases/latest) | [v0.2.4 ZIP](https://github.com/horizon8964/AzurLua-UID/releases/download/v0.2.4/uid.display-0.2.4.zip) |
 | 载具本地试用（T 下车） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Vehicles) | [最新 Release](https://github.com/horizon8964/AzurLua-Vehicles/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Vehicles/releases/download/v0.1.0/vehicle.local-0.1.0.zip) |
 | 搭建必定成功（鼠标操作） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Jenga) | [最新 Release](https://github.com/horizon8964/AzurLua-Jenga/releases/latest) | [v0.1.0 ZIP](https://github.com/horizon8964/AzurLua-Jenga/releases/download/v0.1.0/puzzle.jenga-0.1.0.zip) |
 | 宿舍角色与专属内景 | [仓库／使用说明](https://github.com/horizon8964/AzurLua-Dorm) | [最新 Release](https://github.com/horizon8964/AzurLua-Dorm/releases/latest) | [v0.1.4 ZIP](https://github.com/horizon8964/AzurLua-Dorm/releases/download/v0.1.4/dorm.local-0.1.4.zip) |
 | 部件显隐（默认 F10） | [仓库／使用说明](https://github.com/horizon8964/AzurLua-PartsHide) | [最新 Release](https://github.com/horizon8964/AzurLua-PartsHide/releases/latest) | [v0.8.4 ZIP](https://github.com/horizon8964/AzurLua-PartsHide/releases/download/v0.8.4/parts.hide-0.8.4.zip) |
+
+第一人称 0.1.2 已合并 HUD 隐藏，F7／F9 可分别自定义；配置页和在线更新需要 AzurLua **0.2.19+**，升级前请停用旧独立 `hud.hide`。UID 0.2.4 修复全界面反复扫描的性能问题。
 
 载具选择界面需要 AzurLua **0.2.18+**。载具、搭建和皮肤模组分别下载，本体安装包仍不内置任何 mod。
 
